@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QRead</title>
+<link rel="canonical" href="https://qread.in/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qread.in/">
+<meta property="og:title" content="QRead | Online phonics classes for kids">
+<meta property="og:description" content="Live online phonics classes for children with certified teachers. Book a free demo class.">
+<meta property="og:site_name" content="QRead">
+<meta name="claude:search" content="Website for QRead, a live online phonics school for young children (online phonics classes for kids). Pages explain what phonics is, how it helps a child read, why parents choose QRead, and a form to book a free demo class. Bright, warm and trustworthy, with coral and blue ring shapes and an interactive sound-blending board.">
+<meta name="description" content="QRead: online phonics classes for kids. Live lessons that teach letter sounds, blending and early reading, with certified teachers, a report after every class and a free phonics demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@800&family=Outfit:wght@500;600;700;800&family=Andika:wght@700&family=Caveat:wght@700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="v5.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4L7 21l5-2.5 5 2.5-1.6-7.6"/><path d="M10 9l1.5 1.5L14.2 7.8"/></symbol>
+  <symbol id="i-blocks" viewBox="0 0 24 24"><rect x="3" y="13" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/><rect x="8.5" y="4" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M11 20V5M17 20v-9M3 20h18"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9.5 15l1.7 1.7L15 13"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-2 3.5-2 6a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2.1 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10h7M8.5 13h4"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.4c.3 2.8 3.1 5.7 6 6l1.3-1.5-2.1-1-1 .8c-.9-.4-1.8-1.3-2.2-2.2l.8-1-1-2.1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <div class="bar" id="bar">
+      <a class="logo" href="#home" data-logo aria-label="QRead home"></a>
+      <span class="logo-tag">Phonics for kids</span>
+      <nav class="links" id="links" aria-label="Main">
+        <span class="ind" id="ind" aria-hidden="true"></span>
+        <a href="#home">Home</a>
+        <a href="#why-phonics">Why phonics</a>
+        <a href="#how-it-helps">How it helps</a>
+        <a href="#why-qread">Why QRead</a>
+        <a href="#our-promise">Our promise</a>
+        <a href="#parent-dashboard">Dashboard</a>
+      </nav>
+      <a class="btn sm nav-cta" href="#book-demo"><span class="long">Book a free phonics demo</span><span class="short">Book a demo</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+    <nav class="sheet" id="sheet" aria-label="Mobile">
+      <div class="sheet-in">
+        <a class="mhero" href="#book-demo">
+          <span class="mh-k">Free first class</span>
+          <b>See a real class before you decide.</b>
+          <span class="mh-b">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <p class="mgroup">Explore</p>
+        <div class="mlist">
+        <a class="mi" href="#home"><span class="mi-ic"><svg class="ico"><use href="#i-book"/></svg></span><span class="mi-tx"><b>Home</b><small>Start here</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        <a class="mi" href="#why-phonics"><span class="mi-ic"><svg class="ico"><use href="#i-ear"/></svg></span><span class="mi-tx"><b>Why phonics</b><small>How children learn to read</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        <a class="mi" href="#how-it-helps"><span class="mi-ic"><svg class="ico"><use href="#i-smile"/></svg></span><span class="mi-tx"><b>How it helps</b><small>What changes for your child</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        <a class="mi" href="#why-qread"><span class="mi-ic"><svg class="ico"><use href="#i-badge"/></svg></span><span class="mi-tx"><b>Why QRead</b><small>Teachers, curriculum, reports</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="mgroup">For parents</p>
+        <div class="mlist">
+        <a class="mi" href="#our-promise"><span class="mi-ic"><svg class="ico"><use href="#i-shield"/></svg></span><span class="mi-tx"><b>Our promise to parents</b><small>How we look after your child</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        <a class="mi" href="#parent-dashboard"><span class="mi-ic"><svg class="ico"><use href="#i-chart"/></svg></span><span class="mi-tx"><b>Parent dashboard</b><small>Classes and reports in one place</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        <a class="mi" href="#sample-report"><span class="mi-ic"><svg class="ico"><use href="#i-doc"/></svg></span><span class="mi-tx"><b>Sample report</b><small>See what you get after class</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        <a class="mi" href="#find-your-level"><span class="mi-ic"><svg class="ico"><use href="#i-spark"/></svg></span><span class="mi-tx"><b>Find your level</b><small>A 2-minute readiness quiz</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        <a class="mi" href="#why-different"><span class="mi-ic"><svg class="ico"><use href="#i-heart"/></svg></span><span class="mi-tx"><b>What makes us different</b><small>Why families pick QRead</small></span><svg class="ico mi-go"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="mfoot">
+          <a class="mwa" href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%20have%20a%20question%20about%20phonics%20classes" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg> Ask on WhatsApp</a>
+          <p class="mtrust"><svg class="ico"><use href="#i-shield"/></svg> Certified teachers · 5+ years experience · Report after every class</p>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home" data-view="home" hidden>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="rise">
+          <span class="badge-ph"><svg class="ico"><use href="#i-wave"/></svg> Online phonics classes for kids</span>
+          <h1>Learn to read with <span class="nb"><span class="circ">phonics<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path d="M262 22C232 4 150 0 82 10 22 19 2 42 12 66c12 28 90 40 168 34 78-6 120-26 116-56-2-16-18-26-40-32"/></svg></span>,</span> one sound at a time.</h1>
+          <p class="lead">QRead teaches children to read through phonics, in live online classes. Your child learns letter sounds, blends them into words and starts reading, by playing.<span class="more"> Certified phonics teachers, a curriculum that never drags, and a report after every class.</span></p>
+          <div class="topics" aria-label="What we teach"><span>Letter sounds</span><span>Blending words</span><span>Early reading</span><span>Spelling</span></div>
+          <div class="cta-row">
+            <a class="btn" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn line" href="#why-phonics">What is phonics?</a>
+          </div>
+          <ul class="assure"><li><svg class="ico"><use href="#i-check"/></svg>Free, no card needed</li><li><svg class="ico"><use href="#i-check"/></svg>Live with a certified teacher</li><li><svg class="ico"><use href="#i-check"/></svg>You can sit in</li></ul>
+          <a class="diffcard" href="#why-different" aria-label="What makes QRead different">
+            <span class="dtag"><svg class="ico"><use href="#i-spark"/></svg>What makes us different</span>
+            <ul>
+              <li><svg class="ico"><use href="#i-chart"/></svg>Live parent dashboard</li>
+              <li><svg class="ico"><use href="#i-blocks"/></svg>Our own playful curriculum</li>
+              <li><svg class="ico"><use href="#i-doc"/></svg>A report after every class</li>
+            </ul>
+            <span class="dgo" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+
+        <figure class="wordcard" id="wordcard" aria-label="Try sound buttons">
+          <div class="wc-top"><span>Tap the sound buttons</span><span id="wcCount">1 of 7</span></div>
+          <div class="wc-word" id="wcWord"></div>
+          <p class="wc-hint" id="wcHint" aria-live="polite">Tap a dot or a bar to hear the sound it marks.</p>
+          <div class="wc-ctrl">
+            <button type="button" class="btn sm" id="wcRead">Read it</button>
+            <button type="button" class="btn line sm" id="wcNext">Next word</button>
+          </div>
+          <figcaption class="wc-key"><span><i class="k-dot"></i>one letter, one sound</span><span><i class="k-bar"></i>two letters, one sound</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="whyband" data-r>
+        <div class="wb-head">
+          <span class="wb-note">Why phonics?</span>
+          <h2>English hides its sounds. <em>Phonics</em> shows them.</h2>
+          <p>Instead of memorising words one by one, your child learns the sounds letters make and how to blend them. That is how they read words they have never seen.</p>
+          <a class="btn line sm" href="#why-phonics">See why it works <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="wb-steps">
+          <div class="wb dd"><svg viewBox="0 0 80 70" aria-hidden="true"><path d="M18 40c0-12 7-20 17-20s17 7 17 18c0 10-8 12-8 20a9 9 0 0 1-18 3"/><path d="M28 36c0-5 4-8 8-7s6 6 3 10"/><path class="a" d="M58 24c5 4 7 10 7 16M65 16c7 6 11 14 11 24"/></svg><b>1. Hear it</b><span>Children tune in to each sound in a word.</span><i>/s/ /u/ /n/</i></div>
+          <svg class="warrow dd" viewBox="0 0 60 30" aria-hidden="true"><path d="M3 18c14-14 30-14 50-2M44 7l10 9-13 4"/></svg>
+          <div class="wb dd"><svg viewBox="0 0 80 70" aria-hidden="true"><path d="M44 10c13 1 22 11 19 24S48 54 33 50 12 34 17 21 32 9 44 10z"/><path d="M50 26c-3-6-17-6-17 1s17 5 17 13-14 8-19 2"/><path class="a" d="M52 62l3-9 17-17 6 6-17 17z"/></svg><b>2. Match it</b><span>Each sound gets its letter, one at a time.</span><i>/s/ = s</i></div>
+          <svg class="warrow dd" viewBox="0 0 60 30" aria-hidden="true"><path d="M3 18c14-14 30-14 50-2M44 7l10 9-13 4"/></svg>
+          <div class="wb dd"><svg viewBox="0 0 80 70" aria-hidden="true"><path d="M8 40h18v18H8zM30 40h18v18H30zM52 40h18v18H52z"/><path class="a" d="M16 30c4-12 12-16 24-14M33 11l8 5-9 5"/><path d="M14 49c3-3 6 2 3 4M36 47v7M60 47c-5 0-5 5 0 5s5 5 0 5"/></svg><b>3. Blend it</b><span>Sounds glide together into a real word.</span><i>s + u + n = sun</i></div>
+        </div>
+      </div>
+      <div class="proof" data-r>
+        <span><svg class="ico"><use href="#i-badge"/></svg> Certified phonics teachers</span>
+        <span><svg class="ico"><use href="#i-clock"/></svg> 5+ years of experience</span>
+        <span><svg class="ico"><use href="#i-doc"/></svg> A report after every class</span>
+        <span><svg class="ico"><use href="#i-chart"/></svg> A weekly progress report</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="wrap tk5-head"><p class="cap">The sounds your child will learn, in this order</p><p class="tk5-key"><span><b class="kv">a</b> vowel</span><span><i class="kd"></i> one sound</span><span><i class="kb"></i> two letters, one sound</span></p></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <section class="trust5" id="ourPromise" aria-labelledby="ourPromiseT">
+    <div class="wrap">
+      <div class="t5-head" data-r>
+        <svg class="pr-seal" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-shield"/></svg>
+        <div>
+          <h2 class="h2" id="ourPromiseT">Our promise to parents.</h2>
+          <p class="lead">You are trusting us with your child’s time and your family’s details. This is how we look after both.</p>
+        </div>
+      </div>
+      <div class="t5-grid">
+        <div class="t5-note" data-r>
+          <div class="note-paper">
+            <p class="note-k">A note from us</p>
+            <p class="note-body">We are a small team who care a lot about how children learn to read. We would rather show you a class than tell you about one. Book a free demo, sit beside your child, and see how it feels.</p>
+            <p class="note-sign">The QRead team</p>
+          </div>
+          <div class="t5-act">
+            <a class="btn" href="#book-demo">Book a free phonics demo</a>
+            <a class="t5-wa" href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%20have%20a%20question" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg> Ask us on WhatsApp</a>
+          </div>
+        </div>
+        <div class="t5-list" data-r style="--d:.08s">
+          <ul class="pr-list">
+        <li><b>Qualified teachers only.</b> Every QRead teacher is certified in phonics, with more than five years of teaching.</li>
+        <li><b>We ask for very little.</b> Your child’s first name and age. Nothing else about them.</li>
+        <li><b>Private classrooms.</b> Each class has its own private link, and only invited children can join.</li>
+        <li><b>Parents are always welcome.</b> Sit in on any class, any time.</li>
+        <li><b>Your number stays with us.</b> We use it only to arrange classes and never share or sell it.</li>
+        <li><b>The demo is really free.</b> We never ask for card details to book it.</li>
+      </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Why parents choose QRead</span>
+        <h2 class="h2">Good teaching, good <span class="u">fun<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>,<br>and always in the loop.</h2>
+      </div>
+      <div class="bento">
+        <article class="card b1" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-badge"/></svg></span>
+          <h3>Certified phonics teachers</h3>
+          <p>Every QRead teacher is certified in phonics and has taught for more than five years. Your child learns from someone who knows exactly where beginners get stuck.</p>
+          <div class="row"><span class="big-num">5+</span><small>years of teaching experience, per teacher</small></div>
+        </article>
+        <article class="card b2" data-r style="--d:.08s">
+          <span class="ib"><svg class="ico"><use href="#i-blocks"/></svg></span>
+          <h3>A curriculum that never feels boring</h3>
+          <p>We built our own curriculum around play: songs, stories, games and things to move and touch. Children stay curious because every class gives them something to do, not something to sit through.</p>
+        </article>
+        <article class="card b3" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-doc"/></svg></span>
+          <h3>A report after every class</h3>
+          <p>When class ends, you get a short report: what was covered, how your child did, and one thing to try at home.</p>
+        </article>
+        <article class="card b4" data-r style="--d:.08s">
+          <span class="ib"><svg class="ico"><use href="#i-chart"/></svg></span>
+          <h3>A weekly progress report</h3>
+          <p>Once a week you see the bigger picture: sounds learned, words read, and what comes next.</p>
+        </article>
+        <article class="card b5" data-r style="--d:.16s">
+          <span class="ib"><svg class="ico"><use href="#i-cal"/></svg></span>
+          <h3>Book a free phonics demo</h3>
+          <p>Watch your child try a real class before you decide anything.</p>
+          <a class="btn sm" style="margin-top:auto;align-self:flex-start" href="#book-demo">Book now <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-butter">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Why we are different</span>
+        <h2 class="h2">Not just another online class. <span class="u">Here is why<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+        <p class="lead">Three things parents tell us matter most. We built QRead around them.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar" data-r><span class="pn">1</span><h3>You can always see progress</h3><p>A report after every class, a weekly summary and a live dashboard. No guessing.</p></article>
+        <article class="pillar" data-r style="--d:.08s"><span class="pn">2</span><h3>Made for children, not copied</h3><p>Our own interactive curriculum, so learning feels like play and not like homework.</p></article>
+        <article class="pillar" data-r style="--d:.16s"><span class="pn">3</span><h3>Taught by phonics specialists</h3><p>Certified teachers with over five years of experience, who know where beginners get stuck.</p></article>
+      </div>
+      <div style="text-align:center;margin-top:34px" data-r><a class="btn" href="#why-different">See how we are different <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap reports">
+      <div data-r>
+        <span class="eyebrow">Always in the loop</span>
+        <h2 class="h2" style="margin:18px 0 20px">You never have to ask how <span class="u">class went<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+        <p class="lead">A report arrives when each class ends, and a weekly summary follows. Plain words, no jargon, and one small thing to try at home.</p>
+        <a class="btn sun" style="margin-top:28px" href="#sample-report">See a full sample report <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="sheetpair" data-r style="--d:.12s">
+        <div class="paper p1">
+          <span class="tag">After every class</span>
+          <h4>Class report</h4><small>Sample layout, not a real child</small>
+          <div class="chips"><b>s</b><b>a</b><b>t</b></div>
+          <div class="row2"><span>Joined in</span><span>Great</span></div>
+          <div class="meter"><i style="width:84%"></i></div>
+          <div class="row2" style="margin-bottom:12px"><span>Blended today</span><span>sat · sit · sap</span></div>
+          <div class="todo"><svg class="ico"><use href="#i-spark"/></svg><span>At home: find three things that start with /s/. About five minutes.</span></div>
+        </div>
+        <div class="paper p2">
+          <span class="tag">Every week</span>
+          <h4>Weekly progress</h4><small>Sample layout, not a real child</small>
+          <div class="bars" aria-hidden="true"><i><span style="height:30%"></span></i><i><span style="height:45%"></span></i><i><span style="height:60%"></span></i><i><span style="height:72%"></span></i><i><span style="height:90%"></span></i></div>
+          <div class="row2"><span>Sounds learned this week</span><span>6</span></div>
+          <div class="row2" style="margin-top:6px"><span>Next up</span><span>blending with i and n</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-mist">
+    <div class="wrap dashsec">
+      <div data-r>
+        <span class="eyebrow">Parent dashboard</span>
+        <h2 class="h2" style="margin:18px 0 20px">Everything about your child’s classes, in <span class="u">one place<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span></h2>
+        <p class="lead">Every parent gets a live dashboard. See upcoming classes and join with one tap, read every class report, follow weekly progress, and check the sounds and words your child has learned. It updates as soon as a class ends.</p>
+        <ul class="ticks">
+          <li><svg class="ico"><use href="#i-check"/></svg>Upcoming classes and the join link</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Every class report, saved in one place</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Weekly progress, sounds and words learned</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Teacher notes and what to practise at home</li>
+        </ul>
+        <a class="btn" style="margin-top:26px" href="#parent-dashboard">Explore the dashboard <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div data-r style="--d:.12s">
+<div class="dash" aria-label="Sample parent dashboard">
+  <div class="dbar"><i></i><i></i><i></i><span>QRead · Parent dashboard</span><em class="smp">Sample</em></div>
+  <div class="dbody">
+    <aside class="dside">
+      <div class="dkid"><span class="dav">M</span><div><b>Mira</b><small>Age 5 · Level 2</small></div></div>
+      <ul><li class="on"><svg class="ico"><use href="#i-chart"/></svg>Overview</li><li><svg class="ico"><use href="#i-cal"/></svg>Classes</li><li><svg class="ico"><use href="#i-doc"/></svg>Reports</li><li><svg class="ico"><use href="#i-ear"/></svg>Sounds &amp; words</li><li><svg class="ico"><use href="#i-pencil"/></svg>Practice at home</li></ul>
+    </aside>
+    <div class="dmain">
+      <div class="dtop">
+        <div class="dc dc-next"><span class="dl">Next class</span><b>Thu, 10:00 AM</b><small>Class 4 · sounds i and n</small><span class="join">Join class</span></div>
+        <div class="dc"><span class="dl">This week</span><div class="dnums"><div><b>3</b><small>classes</small></div><div><b>6</b><small>new sounds</small></div><div><b>14</b><small>words read</small></div></div></div>
+      </div>
+      <div class="dc"><span class="dl">Progress</span>
+        <div class="dprog"><span>Listening</span><div class="meter"><i style="width:92%"></i></div></div>
+        <div class="dprog"><span>Letter sounds</span><div class="meter"><i style="width:68%"></i></div></div>
+        <div class="dprog"><span>Blending</span><div class="meter"><i style="width:44%"></i></div></div>
+      </div>
+      <div class="dc"><span class="dl">Latest report</span><p class="dtext">“Mira spotted /s/ at the start of words straight away and loved the sound hunt.” <small>Teacher Anita · Tuesday</small></p></div>
+      
+    </div>
+  </div>
+</div></div>
+    </div>
+  </section>
+
+
+  <section style="padding-block:clamp(28px,4vw,48px)">
+    <div class="wrap">
+      <div class="quizband" data-r>
+        <div><span class="eyebrow" style="color:#C9CCE6">One-minute quiz</span><h2>Not sure where your child is with reading?</h2><p>Answer five quick questions and see a good place to start.</p></div>
+        <a class="btn sun" href="#find-your-level">Find your child’s level <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Inside a class</span>
+        <h2 class="h2">What a QRead class can feel like.</h2>
+        <p class="lead">Every class follows a gentle rhythm, so your child always knows what is coming and rarely wants to stop.</p>
+      </div>
+      <div class="beats">
+        <article class="beat" data-r><span class="bn">1</span><span class="ib"><svg class="ico"><use href="#i-wave"/></svg></span><h3>Warm-up</h3><p>A song or a movement game wakes up ears and bodies, and helps shy starters settle in.</p></article>
+        <article class="beat" data-r style="--d:.06s"><span class="bn">2</span><span class="ib"><svg class="ico"><use href="#i-ear"/></svg></span><h3>Meet the sound</h3><p>The teacher introduces a sound. Your child hears it, says it and sees the letter that makes it.</p></article>
+        <article class="beat" data-r style="--d:.12s"><span class="bn">3</span><span class="ib"><svg class="ico"><use href="#i-blocks"/></svg></span><h3>Play with it</h3><p>Games and stories where sounds slide together into words that your child reads on their own.</p></article>
+        <article class="beat" data-r style="--d:.18s"><span class="bn">4</span><span class="ib"><svg class="ico"><use href="#i-doc"/></svg></span><h3>Wrap-up and report</h3><p>A happy finish, then your class report arrives with one small thing to try at home.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-mist afterbook">
+    <div class="wrap">
+      <div class="ab-head" data-r>
+        <h2 class="h2">What happens after you book.</h2>
+        <p class="lead">No sales calls, no surprises. Here is the whole journey, start to finish.</p>
+      </div>
+      <ol class="journey">
+        <li data-r><span class="jn">1</span><div><h3>You book in two minutes</h3><p>Your child’s first name and age, and a time that suits you. No payment details.</p></div><span class="jt">Today</span></li>
+        <li data-r style="--d:.06s"><span class="jn">2</span><div><h3>We confirm on WhatsApp</h3><p>A real person from our team messages you with the class link and a reminder before it starts.</p></div><span class="jt">Same day</span></li>
+        <li data-r style="--d:.12s"><span class="jn">3</span><div><h3>Your child meets their teacher</h3><p>A live, friendly class with a certified phonics teacher. You are welcome to sit beside your child.</p></div><span class="jt">Your slot</span></li>
+        <li data-r style="--d:.18s"><span class="jn">4</span><div><h3>You get a report, then decide</h3><p>See what your child did well and where to start. If it is not right for you, that is completely fine.</p></div><span class="jt">After class</span></li>
+      </ol>
+      <div class="ab-cta" data-r><a class="btn" href="#book-demo">Book the free demo <svg class="ico"><use href="#i-arrow"/></svg></a><span><svg class="ico"><use href="#i-clock"/></svg> Takes about two minutes</span></div>
+    </div>
+  </section>
+
+
+  <section style="background:#fff">
+    <div class="wrap split">
+      <div data-r>
+        <span class="eyebrow">Questions parents ask</span>
+        <h2 class="h2" style="margin:18px 0 18px">Good to know before you book.</h2>
+        <p class="lead">Still unsure about something? Tap the chat button and ask us on WhatsApp.</p>
+      </div>
+      <div data-r style="--d:.1s">
+        <details><summary>What is phonics, exactly? <svg class="ico"><use href="#i-plus"/></svg></summary><p>Phonics teaches children that letters stand for sounds, and that sounds blended together make words. It gives them a way to read new words on their own.</p></details>
+        <details><summary>What age is it for? <svg class="ico"><use href="#i-plus"/></svg></summary><p>Beginners of any age can start. Younger children begin with listening games and first letter sounds. Older children who guess at words can use phonics to fill the gaps. The free demo shows us where your child is.</p></details>
+        <details><summary>Will my child enjoy it? <svg class="ico"><use href="#i-plus"/></svg></summary><p>That is what our curriculum is built for. It is interactive, with songs, games and stories, so children are busy playing and learning at the same time.</p></details>
+        <details><summary>How will I know how my child is doing? <svg class="ico"><use href="#i-plus"/></svg></summary><p>You get a report after every class and a progress report every week, in plain words, with one thing to try at home.</p></details>
+        <details><summary>How do I get started? <svg class="ico"><use href="#i-plus"/></svg></summary><p>Book a free phonics demo. Fill in the short form, pick a slot, and meet a certified phonics teacher. There is nothing to pay for the demo.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="endcta">
+    <div class="wrap">
+      <div class="endcta-in" data-r>
+        <h2>Your child’s first sound is one demo away.</h2>
+        <div class="endcta-act"><a class="btn sun" href="#book-demo">Book a free phonics demo</a><a class="note-wa" href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%20have%20a%20question" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg> Or ask us on WhatsApp first</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= WHY PHONICS ================= -->
+<div class="view" id="v-why-phonics" data-view="why-phonics" hidden>
+  <section class="phero t-mist">
+    <div class="ghostletters" aria-hidden="true">sh</div>
+    <div class="wrap rise">
+      <span class="dot-slot dot-page" data-dot></span>
+      <span class="eyebrow">Why phonics</span>
+      <h1>Phonics lets children read words nobody has <span class="u">taught them yet<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h1>
+      <p class="lead">English can look like a pile of random letters. Phonics shows children the pattern underneath, one sound at a time, until reading feels like something they can do on their own.</p>
+      <div class="cta-row" style="margin-top:30px"><a class="btn" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">The idea</span>
+        <h2 class="h2">Three small <span class="u">moves<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>, repeated until they are automatic.</h2>
+      </div>
+      <div class="moves">
+        <article class="move" data-r><span class="ib"><svg class="ico" style="width:30px;height:30px"><use href="#i-ear"/></svg></span><h3>Hear the sounds</h3><p>Before letters, children learn to listen. Words are made of small sounds, and they can learn to pick them out.</p><span class="eg">/m/ /a/ /p/</span></article>
+        <article class="move" data-r style="--d:.08s"><span class="ib"><svg class="ico" style="width:30px;height:30px"><use href="#i-eye"/></svg></span><h3>Link sounds to letters</h3><p>Each sound gets a letter. Children meet them in a deliberate order, a few at a time, so nothing feels like too much.</p><span class="eg">m · a · p</span></article>
+        <article class="move" data-r style="--d:.16s"><span class="ib"><svg class="ico" style="width:30px;height:30px"><use href="#i-wave"/></svg></span><h3>Blend them into words</h3><p>Slide the sounds together and a word appears. This is the moment reading clicks.</p><span class="eg">map</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-butter">
+    <div class="wrap split">
+      <div data-r>
+        <span class="eyebrow">Try it yourself</span>
+        <h2 class="h2" style="margin:18px 0 18px">Can you hear the first <span class="u">sound<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>?</h2>
+        <p class="lead">This is the kind of listening game your child plays in class. Say the word out loud and listen for the very first sound.</p>
+      </div>
+      <div class="game" id="game" data-r style="--d:.1s">
+        <span class="dot-slot dot-game" data-dot data-say="Listen close!"></span>
+        <p class="gq" id="gQ" aria-live="polite"></p>
+        <div class="gopts" id="gOpts"></div>
+        <p class="gmsg" id="gMsg" aria-live="polite">Pick a picture.</p>
+        <div class="gdots" id="gDots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="gend" id="gEnd" hidden><a class="btn" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a> <button class="btn line" type="button" id="gAgain">Play again</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">The road</span>
+        <h2 class="h2">From first sounds to <span class="u">confident reading<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+        <p class="lead">Good phonics goes step by step. Each stage builds on the last, so your child always has the tools for what comes next.</p>
+      </div>
+      <div class="path" id="path">
+        <article class="stg" data-n="1"><h3>Letter sounds</h3><p>Children learn the sound each letter makes, starting with a small set that already builds many simple words.</p><div class="chips"><b>s</b><b>a</b><b>t</b><b>p</b><b>i</b><b>n</b></div></article>
+        <article class="stg" data-n="2"><h3>Blending and segmenting</h3><p>Blending joins sounds into a word to read it. Segmenting pulls a word apart into sounds to spell it. Two sides of one skill.</p><div class="chips"><b>c-a-t → cat</b><b>sit → s-i-t</b></div></article>
+        <article class="stg" data-n="3"><h3>Letter teams</h3><p>Some sounds need two letters working together. Children learn the common teams and spot them in real words.</p><div class="chips"><b>sh</b><b>ch</b><b>th</b><b>ai</b><b>ee</b><b>oa</b></div></article>
+        <article class="stg" data-n="4"><h3>Tricky words</h3><p>A few common words do not follow the usual rules. Children learn to spot the tricky part and remember it.</p><div class="chips"><b>the</b><b>was</b><b>said</b><b>you</b></div></article>
+        <article class="stg" data-n="5"><h3>Fluent reading</h3><p>With the code secure, reading speeds up and starts to sound like talking. Now stories become the fun part.</p><div class="chips"><b>short stories, read aloud</b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Two common worries</span>
+        <h2 class="h2">What parents often ask us.</h2>
+      </div>
+      <div class="myths">
+        <article class="myth" data-r><s>“Phonics is dull drilling.”</s><b>Done well, it feels like play.</b><p>Sounds can be sung, acted out, hunted for and hidden in games. At QRead, the activity is the learning, so children rarely notice the work.</p></article>
+        <article class="myth" data-r style="--d:.1s"><s>“My child will pick reading up anyway.”</s><b>Some will. Many are left guessing.</b><p>Guessing from pictures and first letters works for a while, then runs out. Phonics gives children a method that keeps working as words get longer.</p></article>
+      </div>
+      <div class="cta-row" style="margin-top:40px" data-r>
+        <a class="btn" href="#book-demo">See it in a free demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn line" href="#how-it-helps">How it helps your child</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= HOW IT HELPS ================= -->
+<div class="view" id="v-how-it-helps" data-view="how-it-helps" hidden>
+  <section class="phero t-butter">
+    <div class="ghostletters" aria-hidden="true">ee</div>
+    <div class="wrap rise">
+      <span class="dot-slot dot-page" data-dot></span>
+      <span class="eyebrow">How it helps your child</span>
+      <h1>The skills that make a reader, and a little pride on top.</h1>
+      <p class="lead">Phonics is about more than getting through a book. It changes how a child feels about words, and about themselves.</p>
+      <div class="cta-row" style="margin-top:30px"><a class="btn" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">What changes</span>
+        <h2 class="h2">Six things you will start to <span class="u">see<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+      </div>
+      <div class="gains">
+        <article class="gain" data-r><span class="ib"><svg class="ico"><use href="#i-book"/></svg></span><h3>They sound out new words</h3><p>Faced with a word they have never seen, they have a way in instead of a guess.</p></article>
+        <article class="gain" data-r style="--d:.06s"><span class="ib"><svg class="ico"><use href="#i-pencil"/></svg></span><h3>Their spelling improves</h3><p>Knowing which letters make which sounds helps them write words, not just read them.</p></article>
+        <article class="gain" data-r style="--d:.12s"><span class="ib"><svg class="ico"><use href="#i-wave"/></svg></span><h3>They read more smoothly</h3><p>As decoding gets easier, reading aloud stops sounding like a struggle.</p></article>
+        <article class="gain" data-r><span class="ib"><svg class="ico"><use href="#i-spark"/></svg></span><h3>They understand more</h3><p>When working out words takes less effort, attention is free for the story.</p></article>
+        <article class="gain" data-r style="--d:.06s"><span class="ib"><svg class="ico"><use href="#i-ear"/></svg></span><h3>They listen and speak clearly</h3><p>Tuning in to the sounds inside words sharpens how they hear and say them.</p></article>
+        <article class="gain" data-r style="--d:.12s"><span class="ib"><svg class="ico"><use href="#i-smile"/></svg></span><h3>They feel proud</h3><p>Reading a word alone is a big moment for a small person. Confidence grows from there.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="t-mist">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Wherever your child starts</span>
+        <h2 class="h2">There is a right first step for every reader.</h2>
+      </div>
+      <div class="levels">
+        <article class="lvl" data-r><b>Just starting</b><p>We begin with listening games and the first few letter sounds.</p></article>
+        <article class="lvl" data-r style="--d:.06s"><b>Knows some letter sounds</b><p>We fill the gaps, then start blending those sounds into words.</p></article>
+        <article class="lvl" data-r style="--d:.12s"><b>Reads a few simple words</b><p>We widen what they can read and introduce letter teams like sh and ee.</p></article>
+        <article class="lvl" data-r style="--d:.18s"><b>Reads, but guesses</b><p>We swap guessing for a method that works on any new word.</p></article>
+      </div>
+      <div class="cta-row" style="margin-top:36px" data-r><a class="btn" href="#find-your-level">Find your child’s starting point <svg class="ico"><use href="#i-arrow"/></svg></a> <a class="btn line" href="#book-demo">Book a free phonics demo</a></div>
+    </div>
+  </section>
+
+  <section style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">What you will notice at home</span>
+        <h2 class="h2">Small moments, in a <span class="u">happy order<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+      </div>
+      <div class="home-line">
+        <div class="hl" data-r><b>At first</b><p>They point at letters on signs, cereal boxes and shoes, and tell you the sound.</p></div>
+        <div class="hl" data-r><b>Then</b><p>They stop and sound out short words on their own, often announcing the result.</p></div>
+        <div class="hl" data-r><b>Soon after</b><p>They pick up a simple book and try it, instead of waiting for someone to read to them.</p></div>
+        <div class="hl" data-r><b>Along the way</b><p>You see it in your reports, class by class and week by week, so you know it is working.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Your part</span>
+        <h2 class="h2">Five minutes at home goes a <span class="u">long way<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+        <p class="lead">You do not need to teach anything. Each class report ends with one small thing to try, and these three habits help too.</p>
+      </div>
+      <div class="tips">
+        <div class="tip" data-r><span class="t">1</span><h3>Play “I spy” with sounds</h3><p>“I spy something that starts with /b/.” Sounds, not letter names.</p></div>
+        <div class="tip" data-r style="--d:.08s"><span class="t">2</span><h3>Celebrate the try</h3><p>Praise the effort of sounding out, even when the word comes out wrong.</p></div>
+        <div class="tip" data-r style="--d:.16s"><span class="t">3</span><h3>Read together daily</h3><p>Ten relaxed minutes with a book they love. You read, they join in.</p></div>
+      </div>
+      <div class="cta-row" style="margin-top:44px" data-r>
+        <a class="btn sun" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= WHY QREAD ================= -->
+<div class="view" id="v-why-qread" data-view="why-qread" hidden>
+  <section class="phero t-blush">
+    <div class="ghostletters" aria-hidden="true">Q</div>
+    <div class="wrap rise">
+      <span class="dot-slot dot-page" data-dot></span>
+      <span class="eyebrow">Why go with QRead</span>
+      <h1>Where curiosity meets reading, with someone you can trust.</h1>
+      <p class="lead">We started QRead because learning to read should feel exciting for the child and clear for the parent. Here is what you get.</p>
+      <div class="cta-row" style="margin-top:30px"><a class="btn" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="reasons">
+        <article class="reason" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-badge"/></svg></span>
+          <div><h3>Certified phonics teachers</h3><p>Every teacher is certified in phonics and brings more than five years of experience. They know the order to teach things in, and what to do when a child gets stuck.</p></div>
+          <div class="big">5+<small>years each</small></div>
+        </article>
+        <article class="reason" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-blocks"/></svg></span>
+          <div><h3>A curriculum that does not feel boring</h3><p>We designed our own curriculum to be interactive from the first minute. Children move, sing, guess, build and laugh. They are busy learning before they notice it.</p></div>
+        </article>
+        <article class="reason" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-doc"/></svg></span>
+          <div><h3>A report after every class</h3><p>When class ends, you receive a report on what your child worked on, how they got on, and a small thing to practise at home. <a class="textlink" style="margin-top:0" href="#sample-report">See a sample</a></p></div>
+        </article>
+        <article class="reason" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-chart"/></svg></span>
+          <div><h3>A weekly progress report</h3><p>Every week, one clear summary of progress: sounds learned, words read and what is coming next. You always know where your child stands.</p></div>
+        </article>
+        <article class="reason" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-chart"/></svg></span>
+          <div><h3>A live parent dashboard</h3><p>See upcoming classes, every report and your child’s progress in one place, updated as soon as class ends. <a class="textlink" style="margin-top:0" href="#parent-dashboard">Take a look</a></p></div>
+        </article>
+        <article class="reason" data-r>
+          <span class="ib"><svg class="ico"><use href="#i-cal"/></svg></span>
+          <div><h3>Start with a free demo</h3><p>Meet the teacher and try a real class before you decide. Book a time that suits your country and your day.</p><a class="btn sm" style="margin-top:16px" href="#book-demo">Book now <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+          <div class="big">Free<small>no strings</small></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Made for parents’ peace of mind</span>
+        <h2 class="h2">Clear, careful and open with you.</h2>
+      </div>
+      <div class="assure">
+        <div class="as" data-r><svg class="ico"><use href="#i-eye"/></svg><div><b>You see everything</b><p>Reports after every class and every week mean there are no surprises.</p></div></div>
+        <div class="as" data-r style="--d:.06s"><svg class="ico"><use href="#i-lock"/></svg><div><b>We ask for only what we need</b><p>To arrange a demo we need your contact details and your child’s first name and age. Nothing more.</p></div></div>
+        <div class="as" data-r><svg class="ico"><use href="#i-badge"/></svg><div><b>Experienced, certified teachers</b><p>Your child is taught by qualified phonics specialists, not beginners.</p></div></div>
+        <div class="as" data-r style="--d:.06s"><svg class="ico"><use href="#i-heart"/></svg><div><b>Try before you decide</b><p>The demo is free, so you choose with real experience, not promises.</p></div></div>
+      </div>
+      <div class="cta-row" style="margin-top:44px" data-r>
+        <a class="btn sun" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= FIND YOUR LEVEL (QUIZ) ================= -->
+<div class="view" id="v-find-your-level" data-view="find-your-level" hidden>
+  <section class="phero t-mist" style="padding-bottom:clamp(28px,4vw,48px)">
+    <div class="ghostletters" aria-hidden="true">a</div>
+    <div class="wrap rise">
+      <span class="dot-slot dot-page" data-dot></span>
+      <span class="eyebrow">One-minute quiz</span>
+      <h1>Where is your child with reading right now?</h1>
+      <p class="lead">Answer five quick questions about what your child can do today. You will see a good place to start, and you can take it with you to your free demo.</p>
+    </div>
+  </section>
+  <section style="padding-top:clamp(20px,3vw,36px)">
+    <div class="wrap">
+      <div class="quizwrap" style="position:relative;max-width:760px;margin-inline:auto"><div class="quiz" id="quiz" aria-live="polite"></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SAMPLE REPORT ================= -->
+<div class="view" id="v-parent-dashboard" data-view="parent-dashboard" hidden>
+  <section class="phero t-mist" style="padding-bottom:clamp(28px,4vw,48px)">
+    <div class="ghostletters" aria-hidden="true">Q</div>
+    <div class="wrap rise">
+      <span class="eyebrow">Parent dashboard</span>
+      <h1>Your child’s classes and progress, live, in one place.</h1>
+      <p class="lead">Every QRead parent gets a real-time dashboard. Upcoming classes, every report, weekly progress and the sounds your child has learned, all updated as soon as class ends. This is a preview with made-up information.</p>
+      <a class="btn" style="margin-top:26px" href="#parent-login">Log in to your dashboard <svg class="ico"><use href="#i-lock"/></svg></a>
+      <a class="btn line" style="margin-top:26px" href="#book-demo">Book a free phonics demo</a>
+    </div>
+  </section>
+  <section style="padding-top:clamp(24px,4vw,48px)">
+    <div class="wrap">
+      <div data-r>
+<div class="dash" aria-label="Sample parent dashboard">
+  <div class="dbar"><i></i><i></i><i></i><span>QRead · Parent dashboard</span><em class="smp">Sample</em></div>
+  <div class="dbody">
+    <aside class="dside">
+      <div class="dkid"><span class="dav">M</span><div><b>Mira</b><small>Age 5 · Level 2</small></div></div>
+      <ul><li class="on"><svg class="ico"><use href="#i-chart"/></svg>Overview</li><li><svg class="ico"><use href="#i-cal"/></svg>Classes</li><li><svg class="ico"><use href="#i-doc"/></svg>Reports</li><li><svg class="ico"><use href="#i-ear"/></svg>Sounds &amp; words</li><li><svg class="ico"><use href="#i-pencil"/></svg>Practice at home</li></ul>
+    </aside>
+    <div class="dmain">
+      <div class="dtop">
+        <div class="dc dc-next"><span class="dl">Next class</span><b>Thu, 10:00 AM</b><small>Class 4 · sounds i and n</small><span class="join">Join class</span></div>
+        <div class="dc"><span class="dl">This week</span><div class="dnums"><div><b>3</b><small>classes</small></div><div><b>6</b><small>new sounds</small></div><div><b>14</b><small>words read</small></div></div></div>
+      </div>
+      <div class="dc"><span class="dl">Progress</span>
+        <div class="dprog"><span>Listening</span><div class="meter"><i style="width:92%"></i></div></div>
+        <div class="dprog"><span>Letter sounds</span><div class="meter"><i style="width:68%"></i></div></div>
+        <div class="dprog"><span>Blending</span><div class="meter"><i style="width:44%"></i></div></div>
+      </div>
+      <div class="dc"><span class="dl">Latest report</span><p class="dtext">“Mira spotted /s/ at the start of words straight away and loved the sound hunt.” <small>Teacher Anita · Tuesday</small></p></div>
+      <div class="dc"><span class="dl">Class history</span>
+        <ul class="dhist"><li><b>Class 3</b><span>Tue · sounds s, a, t, p</span><em>Report</em></li><li><b>Class 2</b><span>Sat · blending sat, sit</span><em>Report</em></li><li><b>Class 1</b><span>Thu · first sounds</span><em>Report</em></li></ul></div>
+    </div>
+  </div>
+</div></div>
+      <p class="fine" style="text-align:center;margin-top:18px;color:var(--ink3)">Preview with made-up information for a sample child. Your own dashboard shows your child’s real classes and reports.</p>
+    </div>
+  </section>
+  <section class="t-butter">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">What you can see</span>
+        <h2 class="h2">Nothing to chase. <span class="u">Everything is there<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+      </div>
+      <div class="gains" style="margin-top:36px">
+        <article class="gain" data-r><span class="ib"><svg class="ico"><use href="#i-cal"/></svg></span><h3>Classes and join links</h3><p>See what is coming up, the time in your own time zone, and join with one tap.</p></article>
+        <article class="gain" data-r style="--d:.06s"><span class="ib"><svg class="ico"><use href="#i-doc"/></svg></span><h3>Every class report</h3><p>Each report is saved, so you can look back at any class whenever you like.</p></article>
+        <article class="gain" data-r style="--d:.12s"><span class="ib"><svg class="ico"><use href="#i-chart"/></svg></span><h3>Weekly progress</h3><p>See how listening, letter sounds and blending are growing, week by week.</p></article>
+        <article class="gain" data-r style="--d:.18s"><span class="ib"><svg class="ico"><use href="#i-ear"/></svg></span><h3>Sounds and words learned</h3><p>A clear list of the sounds and words your child can now read.</p></article>
+        <article class="gain" data-r style="--d:.24s"><span class="ib"><svg class="ico"><use href="#i-heart"/></svg></span><h3>Teacher notes</h3><p>Your child’s teacher shares what went well and what to focus on next.</p></article>
+        <article class="gain" data-r style="--d:.3s"><span class="ib"><svg class="ico"><use href="#i-pencil"/></svg></span><h3>Practice at home</h3><p>One small, friendly activity after each class, so you know how to help.</p></article>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="cta-band" data-r>
+        <h2>See it for yourself in a free demo class.</h2>
+        <p>Meet the teacher, try a real class, and we will show you how the dashboard works.</p>
+        <a class="btn sun" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-why-different" data-view="why-different" hidden>
+  <section class="phero t-butter" style="padding-bottom:clamp(28px,4vw,48px)">
+    <div class="ghostletters" aria-hidden="true">sh</div>
+    <div class="wrap rise">
+      <span class="eyebrow">What makes QRead different</span>
+      <h1>Phonics classes built around the <span class="u">parent and the child<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h1>
+      <p class="lead">Plenty of places teach phonics online. Here is what we do differently, and why it matters when you are choosing a class for your child.</p>
+      <a class="btn" style="margin-top:26px" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="pillars">
+        <article class="pillar" data-r><span class="pn">1</span><h3>You can always see progress</h3><p>Reports after every class, a weekly summary and a live parent dashboard. You never have to ask how it went.</p></article>
+        <article class="pillar" data-r style="--d:.08s"><span class="pn">2</span><h3>Made for children, not copied</h3><p>We designed our own curriculum. It is interactive, playful and never feels like sitting through a lesson.</p></article>
+        <article class="pillar" data-r style="--d:.16s"><span class="pn">3</span><h3>Taught by phonics specialists</h3><p>Every teacher is certified in phonics and has more than five years of experience.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="t-mist">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Side by side</span>
+        <h2 class="h2">What parents often find, and what you get <span class="u">with us<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+      </div>
+      <div class="vs">
+        <article class="vsrow" data-r>
+          <h3><span class="ib"><svg class="ico"><use href="#i-chart"/></svg></span>You can see how your child is doing</h3>
+          <p class="vs-o"><small>Often elsewhere</small>A quick “doing well” at the end of the class, or an update every now and then.</p>
+          <p class="vs-q"><small>At QRead</small>A report after every class, a weekly summary and a live parent dashboard.</p>
+        </article>
+        <article class="vsrow" data-r>
+          <h3><span class="ib"><svg class="ico"><use href="#i-blocks"/></svg></span>Lessons made for children</h3>
+          <p class="vs-o"><small>Often elsewhere</small>A worksheet or a book read aloud over video.</p>
+          <p class="vs-q"><small>At QRead</small>Our own curriculum, built to be interactive and playful from the first minute.</p>
+        </article>
+        <article class="vsrow" data-r>
+          <h3><span class="ib"><svg class="ico"><use href="#i-badge"/></svg></span>Who teaches your child</h3>
+          <p class="vs-o"><small>Often elsewhere</small>A tutor who speaks good English but may not be trained in phonics.</p>
+          <p class="vs-q"><small>At QRead</small>Certified phonics teachers with more than five years of experience.</p>
+        </article>
+        <article class="vsrow" data-r>
+          <h3><span class="ib"><svg class="ico"><use href="#i-heart"/></svg></span>Try before you decide</h3>
+          <p class="vs-o"><small>Often elsewhere</small>Pay first, or sit through a sales call.</p>
+          <p class="vs-q"><small>At QRead</small>A free demo class with the real teacher. Decide at your own pace.</p>
+        </article>
+        <article class="vsrow" data-r>
+          <h3><span class="ib"><svg class="ico"><use href="#i-pencil"/></svg></span>What happens at home</h3>
+          <p class="vs-o"><small>Often elsewhere</small>You are left to guess how to help.</p>
+          <p class="vs-q"><small>At QRead</small>One small, friendly activity after every class, so you know how to help.</p>
+        </article>
+        <article class="vsrow" data-r>
+          <h3><span class="ib"><svg class="ico"><use href="#i-chat"/></svg></span>Getting an answer</h3>
+          <p class="vs-o"><small>Often elsewhere</small>Wait for an email or a call back.</p>
+          <p class="vs-q"><small>At QRead</small>Tap “Ask me anything” and your question reaches us on WhatsApp.</p>
+        </article>
+      </div>
+      <p class="fine" style="margin-top:22px;color:var(--ink3);font-size:.9rem">“Often elsewhere” describes common experiences, not any one company.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">See it for yourself</span>
+        <h2 class="h2">The easiest way to compare is to <span class="u">try a class<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c22-8 38 4 62-2s44-4 64 1 46-5 68 0"/></svg></span>.</h2>
+      </div>
+      <div class="linkcards">
+        <a class="lcard" href="#sample-report" data-r><span class="ib"><svg class="ico"><use href="#i-doc"/></svg></span><b>See a sample class report</b><small>What you receive after each class</small></a>
+        <a class="lcard" href="#parent-dashboard" data-r style="--d:.06s"><span class="ib"><svg class="ico"><use href="#i-chart"/></svg></span><b>Explore the parent dashboard</b><small>Classes and progress in one place</small></a>
+        <a class="lcard" href="#find-your-level" data-r style="--d:.12s"><span class="ib"><svg class="ico"><use href="#i-spark"/></svg></span><b>Find your child’s level</b><small>A 2-minute quiz</small></a>
+      </div>
+      <div class="cta-band" data-r style="margin-top:40px">
+        <h2>Ready to see the difference?</h2>
+        <p>Book a free demo class. Meet the teacher and try a real class before you decide.</p>
+        <a class="btn sun" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-sample-report" data-view="sample-report" hidden>
+  <section class="phero t-butter" style="padding-bottom:clamp(28px,4vw,48px)">
+    <div class="ghostletters" aria-hidden="true">ai</div>
+    <div class="wrap rise">
+      <span class="dot-slot dot-page" data-dot></span>
+      <span class="eyebrow">Sample reports</span>
+      <h1>This is exactly what lands with you after class.</h1>
+      <p class="lead">A short report when each class ends, and a weekly summary on top. Plain words, no jargon, and one small thing to try at home. These are examples for a made-up child.</p>
+    </div>
+  </section>
+  <section style="padding-top:clamp(24px,4vw,48px)">
+    <div class="wrap">
+      <div class="repgrid">
+        <article class="rep" data-r>
+          <div class="rep-h"><span class="tag">After every class</span><span class="smp">Sample</span></div>
+          <h2>Class report</h2>
+          <p class="rep-sub">Mira, age 5 · Class 3 · Tuesday</p>
+          <div class="rep-sec"><h3>Sounds we practised</h3><div class="chips"><b>s</b><b>a</b><b>t</b><b>p</b></div></div>
+          <div class="rep-sec"><h3>How Mira got on</h3>
+            <div class="mrow"><span>Listening</span><div class="meter"><i style="width:92%"></i></div><b>Great</b></div>
+            <div class="mrow"><span>Joining in</span><div class="meter"><i style="width:84%"></i></div><b>Great</b></div>
+            <div class="mrow"><span>Blending sounds</span><div class="meter"><i style="width:58%"></i></div><b>Getting there</b></div>
+          </div>
+          <div class="rep-sec"><h3>Words blended today</h3><div class="chips"><b>sat</b><b>sit</b><b>sap</b><b>pat</b></div></div>
+          <div class="rep-sec"><h3>Teacher’s note</h3><p class="note">Mira spotted /s/ at the start of words straight away and loved the sound hunt. Joining three sounds is coming along. She just needs a little more time on the middle sound.</p></div>
+          <div class="todo"><svg class="ico"><use href="#i-spark"/></svg><span><b>Try at home (5 minutes):</b> find three things in the kitchen that start with /s/, and say each sound slowly before the word.</span></div>
+          <p class="rep-next"><b>Next class:</b> we add the sounds i and n.</p>
+        </article>
+
+        <article class="rep rep2" data-r style="--d:.1s">
+          <div class="rep-h"><span class="tag">Every week</span><span class="smp">Sample</span></div>
+          <h2>Weekly progress</h2>
+          <p class="rep-sub">Mira, age 5 · Week 1</p>
+          <div class="rtiles">
+            <div><b>3</b><span>classes attended</span></div>
+            <div><b>6</b><span>new sounds</span></div>
+            <div><b>14</b><span>words read</span></div>
+          </div>
+          <div class="rep-sec"><h3>Sounds learned across the week</h3>
+            <div class="bars big" aria-hidden="true"><i><span style="height:34%"></span></i><i><span style="height:68%"></span></i><i><span style="height:100%"></span></i></div>
+            <div class="barlbl"><span>Class 1</span><span>Class 2</span><span>Class 3</span></div>
+          </div>
+          <div class="rep-sec"><h3>What went well</h3><ul class="ticks"><li><svg class="ico"><use href="#i-check"/></svg>Remembers new sounds quickly</li><li><svg class="ico"><use href="#i-check"/></svg>Joins in with every game</li><li><svg class="ico"><use href="#i-check"/></svg>Reads short words with support</li></ul></div>
+          <div class="rep-sec"><h3>Focus for next week</h3><p class="note">Blending three sounds without help, and the sounds i and n.</p></div>
+          <div class="todo"><svg class="ico"><use href="#i-heart"/></svg><span><b>How you can help:</b> ten relaxed minutes with a picture book each day. Let Mira point out any sounds she knows.</span></div>
+        </article>
+      </div>
+      <p class="repfine" data-r>These are examples with made-up information. Your child’s real reports show their own sounds, words and progress.</p>
+      <div class="cta-row" style="margin-top:30px;justify-content:center" data-r>
+        <a class="btn" href="#book-demo">Book a free phonics demo <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn line" href="#find-your-level">Find your child’s level</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BOOK A DEMO ================= -->
+<div class="view" id="v-book-demo" data-view="book-demo" hidden>
+  <section style="padding-top:clamp(24px,4vw,56px)">
+    <div class="wrap book">
+      <aside class="book-side rise">
+        <div>
+          <span class="eyebrow">Free demo class</span>
+          <h1 style="font-weight:800;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1;margin:18px 0 18px">Come and see how your child learns phonics.</h1>
+          <p class="lead">Tell us a little about your family. We will arrange a live phonics demo class for your child with a certified phonics teacher.</p>
+        </div>
+        <ul class="happens">
+          <li><svg class="ico"><use href="#i-cal"/></svg><span>You pick a fixed demo slot that suits you, shown in your own time zone.</span></li>
+          <li><svg class="ico"><use href="#i-badge"/></svg><span>A certified teacher with 5+ years of experience runs the class.</span></li>
+          <li><svg class="ico"><use href="#i-doc"/></svg><span>You see how your child got on, then decide in your own time.</span></li>
+        </ul>
+        <div class="secure"><svg class="ico"><use href="#i-lock"/></svg><p><b>Your details stay with us.</b> We use them only to arrange your demo and get in touch about it. We ask for your child’s first name and age, nothing else about them.</p></div>
+        <a class="wa-card" href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener"><span class="fab wa"><svg class="ico"><use href="#i-wa"/></svg></span><span><b>Prefer to chat first?</b><br>WhatsApp us on +91 92056 57151</span></a>
+        <div>
+          <details><summary>Is the demo really free? <svg class="ico"><use href="#i-plus"/></svg></summary><p>Yes. The demo is free, and booking it does not commit you to anything.</p></details>
+          <details><summary>Who will teach my child? <svg class="ico"><use href="#i-plus"/></svg></summary><p>A certified phonics teacher with more than five years of experience.</p></details>
+          <details><summary>What time zone will we use? <svg class="ico"><use href="#i-plus"/></svg></summary><p>Yours. Tell us your country, your time zone and a time of day that works, and we will arrange the demo around you.</p></details>
+          <details><summary>What do I get after the class? <svg class="ico"><use href="#i-plus"/></svg></summary><p>A report on the class. If your child continues, you also get a weekly progress report.</p></details>
+          <details><summary>What does my child need? <svg class="ico"><use href="#i-plus"/></svg></summary><p>A phone, tablet or laptop with a camera and sound, and a quiet spot to sit.</p></details>
+        </div>
+      </aside>
+
+      <div class="formcard" id="formcard">
+        <span class="dot-slot dot-book" data-dot data-say="See you soon!"></span>
+        <div id="formwrap">
+          <h2>Book your free demo</h2>
+          <p class="fintro">Three short steps. No payment details needed.</p>
+          <ol class="fsteps" id="fsteps" aria-label="Form progress"><li data-s="1">Your child</li><li data-s="2">Pick a time</li><li data-s="3">Your details</li></ol>
+          <form id="demoForm" novalidate autocomplete="on">
+            <fieldset>
+              <legend>About your child</legend>
+              <div class="grid2">
+                <div class="fld"><label for="childName">Child’s first name *</label><input type="text" id="childName" name="childName" autocomplete="off" placeholder="First name only"><span class="err">Please add your child’s first name.</span></div>
+                <div class="fld"><label for="childAge">Age *</label><select id="childAge" name="childAge"><option value="">Choose age</option></select><span class="err">Please choose your child’s age.</span></div>
+                <div class="fld full" id="levelFld"><span class="lbl" id="levelLbl">Where is your child with letters right now? *</span>
+                  <div class="opts two" role="radiogroup" aria-labelledby="levelLbl">
+                    <label class="opt"><input type="radio" name="level" id="lvl1" value="Just starting, no letter sounds yet"><span>Just starting</span></label>
+                    <label class="opt"><input type="radio" name="level" id="lvl2" value="Knows some letter sounds"><span>Knows some letter sounds</span></label>
+                    <label class="opt"><input type="radio" name="level" id="lvl3" value="Reads a few simple words"><span>Reads a few simple words</span></label>
+                    <label class="opt"><input type="radio" name="level" id="lvl4" value="Reads, but guesses or struggles"><span>Reads, but guesses or struggles</span></label>
+                  </div>
+                  <span class="err">Please pick the closest match.</span>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Pick a time</legend>
+              <div class="grid2">
+                <div class="fld full" id="slotFld">
+                  <span class="lbl" id="slotLbl">Pick a day and time *</span>
+                  <div class="days" id="dayStrip" role="group" aria-labelledby="slotLbl"></div>
+                  <div class="slots" id="slotGrid" role="group" aria-label="Open times"></div>
+                  <p class="slotnote" id="slotSummary" aria-live="polite">Choose a day to see open times.</p>
+                  <span class="err">Please pick a day and a time.</span>
+                </div>
+                <div class="fld full"><label for="tz">Times are shown in this time zone</label><input type="text" id="tz" name="tz" placeholder="e.g. Asia/Kolkata"></div>
+                <div class="fld full"><label for="notes">Anything we should know? <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Languages spoken at home, what your child enjoys, what worries you…"></textarea></div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="grid2">
+                <div class="fld"><label for="parentName">Your name *</label><input type="text" id="parentName" name="parentName" autocomplete="name" placeholder="Parent or guardian"><span class="err">Please tell us your name.</span></div>
+                <div class="fld"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com"><span class="err">Please enter a valid email.</span></div>
+                <div class="fld"><label for="phone">WhatsApp or phone *</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210"><span class="err">Please add a number with country code.</span></div>
+                <div class="fld"><label for="country">Country *</label><select id="country" name="country" autocomplete="country-name"><option value="">Choose your country</option></select><span class="err">Please choose your country.</span></div>
+              </div>
+            </fieldset>
+            <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent"><span>I am the child’s parent or guardian, and I am happy for QRead to contact me about this demo class.</span></label>
+            <span class="err" id="consentErr" style="margin-top:8px;display:none;font-size:.86rem;font-weight:600;color:#B3200F">Please tick this box so we can contact you.</span>
+            <div class="sendrow">
+              <button class="btn" type="submit" id="sendBtn">Book my free demo <svg class="ico"><use href="#i-arrow"/></svg></button>
+              <span class="fine"><svg class="ico"><use href="#i-lock"/></svg> Used only to arrange your demo.</span>
+            </div>
+            <div class="formmsg" id="formmsg" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-parent-login" data-view="parent-login" hidden>
+  <section style="padding-top:clamp(24px,4vw,56px)">
+    <div class="wrap">
+      <div id="pLogin">
+        <div class="plog">
+          <h1>Parent login</h1>
+          <p>Sign in to see your child’s classes and reports.</p>
+          <form id="pForm" novalidate>
+            <label for="pId">Parent ID</label>
+            <input id="pId" type="text" inputmode="email" autocapitalize="none" autocomplete="username" spellcheck="false">
+            <label for="pPw">Password</label>
+            <input id="pPw" type="password" autocomplete="current-password">
+            <p class="perr" id="pErr" role="alert"></p>
+            <button class="btn" type="submit">Log in</button>
+          </form>
+          <div class="ptest">
+            <p><b>Test account</b> (sample child only)</p>
+            <p>ID: parent@qread.test</p>
+            <p>Password: Qread@123</p>
+            <button type="button" id="pFill">Fill test login</button>
+          </div>
+        </div>
+      </div>
+      <div id="pDash" hidden></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <span class="dot-slot dot-foot" data-dot></span><br>
+        <a class="logo" href="#home" data-logo data-dark aria-label="QRead home"></a>
+        <p class="tagline">Where Curiosity Meets Reading</p>
+        <p>QRead: online phonics classes for kids, taught live by certified phonics teachers.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#why-phonics">Why phonics</a></li>
+          <li><a href="#how-it-helps">How it helps</a></li>
+          <li><a href="#why-qread">Why QRead</a></li>
+          <li><a href="#our-promise">Our promise to parents</a></li>
+          <li><a href="#why-different">What makes us different</a></li>
+          <li><a href="#parent-dashboard">Parent dashboard</a></li>
+          <li><a href="#find-your-level">Find your child’s level</a></li>
+          <li><a href="#sample-report">Sample report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Get started</h5>
+        <ul>
+          <li><a href="#book-demo">Book a free phonics demo</a></li>
+          <li><a href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">WhatsApp: +91 92056 57151</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 QRead. All rights reserved.</span><span>Certified teachers · Reports after every class · Free demo</span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn sun" id="floatCta" href="#book-demo"><span class="pulse" aria-hidden="true"></span><span class="dl">Book a free phonics demo</span><span class="ds">Book a phonics demo</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
+  <button class="askpill" id="askBtn" type="button" aria-label="Ask me anything" aria-expanded="false" aria-controls="askp"><span class="askface" data-dotface aria-hidden="true"></span><span class="awa" aria-hidden="true"><svg class="ico"><use href="#i-wa"/></svg></span><span class="aqt"><b>Ask me anything</b><small>We reply on WhatsApp</small></span><span class="shout" aria-hidden="true">Ask me anything!<i></i><b class="t2"></b></span></button>
+</div>
+<div class="nudge-bg" id="nudgeBg" hidden></div>
+<div class="nudge" id="nudge" role="dialog" aria-modal="true" aria-labelledby="ndT" hidden>
+  <button type="button" class="nd-x" id="ndX" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+  <div class="tk">
+    <div class="tk-top">
+      <p class="tk-brand">QRead · class pass</p>
+      <p class="tk-title">Free demo class</p>
+      <p class="tk-for">Admits one young reader</p>
+    </div>
+    <div class="tk-perf" aria-hidden="true"></div>
+    <dl class="tk-rows">
+      <div><dt>Class</dt><dd>Live phonics, online</dd></div>
+      <div><dt>Teacher</dt><dd>Certified, 5+ years</dd></div>
+      <div><dt>Cost</dt><dd>Free</dd></div>
+    </dl>
+  </div>
+  <div class="nd2">
+    <div class="nd2-top"><span class="nd2-face" data-dotface aria-hidden="true"></span><span class="nd2-cloud">Got a question first?</span></div>
+    <h3 id="ndT2">No problem. Ask us anything first.</h3>
+    <p>Timings, ages, how classes work, fees. Send us a message on WhatsApp and a real person from our team will reply.</p>
+    <div class="nd-act">
+      <a class="btn wa" id="ndWa" href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%20have%20a%20question%20before%20booking%20a%20demo" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg> Chat with us on WhatsApp</a>
+      <a class="nd2-alt" id="ndSample" href="#sample-report">Or see a sample class report</a>
+      <button type="button" class="ndlater" id="ndNo">No thanks</button>
+    </div>
+  </div>
+  <div class="nd-body">
+    <h3 id="ndT">Don’t overthink it. Book a free demo.</h3>
+    <p>Your child gets one real phonics class with a certified teacher. You pay nothing, and we think they will love it.</p>
+    <div class="nd-act">
+      <a class="btn" id="ndGo" href="#book-demo">Claim my free class</a>
+      <button type="button" class="ndlater" id="ndLater">Maybe later</button>
+    </div>
+  </div>
+</div>
+<div class="askp" id="askp" role="dialog" aria-labelledby="askT" hidden>
+  <div class="askh"><div><h3 id="askT">Ask me anything</h3><p>Questions about classes, ages, timings or fees? Your message goes straight to our team on WhatsApp.</p></div><button type="button" class="x" id="askX" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="chipsrow" id="askChips">
+    <button type="button" class="chip">How does the free demo work?</button>
+    <button type="button" class="chip">What age is it for?</button>
+    <button type="button" class="chip">What are the fees?</button>
+    <button type="button" class="chip">Can we pick our own timings?</button>
+  </div>
+  <label class="sr" for="askName">Your name</label><input type="text" id="askName" placeholder="Your name (optional)" autocomplete="name">
+  <label class="sr" for="askText">Your question</label><textarea id="askText" placeholder="Type your question here…"></textarea>
+  <a class="btn wa-btn" id="askSend" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg class="ico"><use href="#i-wa"/></svg> Send on WhatsApp</a>
+  <p class="askfine">WhatsApp opens with your message ready. Nothing is sent until you press send there.</p>
+</div>
+<script src="app.js"></script>
+<script src="portal.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

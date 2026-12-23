@@ -1,0 +1,50 @@
+#v-parent-login [hidden]{display:none!important}
+.on-portal .dock,.on-portal .nudge,.on-portal .nudge-bg{display:none!important}
+.plog{max-width:440px;margin:0 auto;background:#fff;border:2.5px solid var(--ink);border-radius:28px;box-shadow:7px 7px 0 var(--ink);padding:26px 22px}
+.plog h1{font-size:2rem;margin:0 0 6px}
+.plog label{display:block;font-weight:700;margin:16px 0 6px}
+.plog input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.plog .btn{width:100%;justify-content:center;margin-top:20px}
+.plog .perr{color:#B3200F;font-weight:700;min-height:1.4em;margin:12px 0 0}
+.ptest{margin-top:14px;border:2px dashed var(--ink);border-radius:16px;padding:14px 16px;background:#FFF8EC;font-size:.95rem}
+.ptest p{margin:0 0 4px;overflow-wrap:anywhere}
+.ptest button,.pout{font:700 .9rem var(--body);border:2px solid var(--ink);background:#FFC21A;color:var(--ink);border-radius:99px;padding:9px 16px;cursor:pointer;margin-top:8px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:980px;margin:0 auto 16px}
+.phead h2{margin:0;font-size:1.6rem}.pout{background:#fff;margin:0}
+#pDash{max-width:720px;margin:0 auto}
+.phead{max-width:none}.phead small{display:block;color:var(--ink3);font-weight:600}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.ptabs button,.pbtn{font:700 .9rem var(--body);border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:9px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.ptabs button[aria-pressed=true],.pbtn.go{background:#2F54EB;color:#fff}
+.pc{background:#fff;border:1px solid rgba(20,25,63,.12);border-radius:20px;padding:18px;margin-bottom:14px}
+.pc h3{font-size:1.1rem;margin:0 0 10px}.pc p{margin:0 0 8px}.pc .sub{color:var(--ink3);font-size:.85rem}
+.pc.hi{background:#2F54EB;color:#fff;border:0}.pc.hi h3{color:#fff}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.ptiles div{background:#fff;border:1px solid rgba(20,25,63,.12);border-radius:16px;padding:12px}
+.ptiles b{display:block;font:700 1.6rem var(--display)}.ptiles span{font-size:.78rem;color:var(--ink3)}
+.ins{border-left:6px solid var(--c);background:#FFF8EC;border-radius:8px 14px 14px 8px;padding:12px 14px;margin-bottom:10px}
+.ins b{display:block}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0;font-weight:700;font-size:.92rem}
+.prow .meter{grid-column:1/-1;margin:0}.prow small{grid-column:1/-1;font-weight:500;color:var(--ink3)}
+.meter i{display:block;height:100%}
+.pbars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:130px;align-items:end;margin-bottom:6px}
+.pbars div{background:#2F54EB;border-radius:10px 10px 0 0;color:#fff;font-weight:700;text-align:center;padding-top:6px;font-size:.85rem}
+.plbl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center;font-size:.8rem;color:var(--ink3)}
+.pchk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid rgba(20,25,63,.1);cursor:pointer}
+.pchk input{width:22px;height:22px;flex:none;accent-color:#2F54EB}
+.road{list-style:none;margin:0;padding:0}.road li{padding:8px 0 8px 14px;border-left:4px solid #E4E7F5;color:var(--ink3)}
+.road li.done{border-color:#2F54EB;color:var(--ink)}.road li.now{border-color:#FF6A55;color:var(--ink);font-weight:700}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ptabs button{padding:9px 2px;font-size:.84rem}
+.phead{flex-wrap:nowrap;align-items:flex-start}.pout{flex:none}
+.ptabs{grid-template-columns:repeat(3,1fr)}
+.pkids{display:flex;gap:8px;align-items:center;margin-bottom:14px}.pkids .pout{margin-left:auto}
+.pkids [aria-pressed=true]{background:#14193F;color:#fff}
+.pbadges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbadges div{border:2px dashed rgba(20,25,63,.25);border-radius:14px;padding:10px;text-align:center;font-weight:700;font-size:.85rem;color:var(--ink3)}
+.pbadges div.got{border:2px solid var(--ink);background:#FFF3C9;color:var(--ink)}
+.pbadges i{display:block;font-style:normal;font-size:1.5rem}.pbadges small{display:block;font-weight:500}
+.pcert{margin-top:12px;border:3px double var(--ink);border-radius:12px;padding:18px;text-align:center;background:#FFF8EC}
+.pcert b{display:block;font:800 1.8rem var(--display);color:#2F54EB}.pcert small,.pcert span{display:block}
+#pSlots .pbtns{margin-bottom:8px}

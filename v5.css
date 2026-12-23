@@ -1,0 +1,231 @@
+/* =====================================================================
+   Mix: the warm look from the previous version + the sound-button
+   word card from the new one. Only the hero card is styled here.
+   ===================================================================== */
+:root{--lit:'Andika','Comic Neue',system-ui,sans-serif;--mark:#FF6A55}
+
+.wordcard{margin:0;position:relative;background:#fff;border-radius:30px;padding:22px clamp(18px,3vw,32px) 20px;box-shadow:0 30px 60px -28px rgba(20,25,63,.35),0 2px 0 rgba(20,25,63,.04);border:1px solid rgba(20,25,63,.06)}
+.wordcard::before{content:"";position:absolute;z-index:-1;width:62%;aspect-ratio:1;border-radius:50%;right:-8%;top:-14%;background:#FFC21A;opacity:.9}
+.wordcard::after{content:"";position:absolute;z-index:-1;width:42%;aspect-ratio:1;border-radius:50%;left:-10%;bottom:-12%;background:#2F54EB;opacity:.9}
+.wc-top{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#6B7194}
+.wc-word{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,1.4vw,16px);min-height:clamp(170px,19vw,230px);padding:22px 0 6px;position:relative;transition:gap .35s cubic-bezier(.2,.9,.3,1)}
+.gr{appearance:none;background:none;border:0;padding:4px 2px 0;min-width:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;color:#14193F;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.gr:focus-visible{outline:3px solid #2F54EB;outline-offset:4px}
+.gl{font:700 clamp(4.4rem,9.4vw,8rem)/.9 var(--lit);transition:color .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.gr:nth-child(3n+1) .gl{color:#14193F}
+.mk{width:18px;height:18px;border-radius:50%;background:var(--mark);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.gr.two .mk{width:78%;height:9px;border-radius:9px}
+.gr:hover .mk{transform:scale(1.25)}
+.gr.on .gl{color:#2F54EB;transform:translateY(-8px) scale(1.04)}
+.gr.on .mk{transform:scale(1.5)}
+.gr.two.on .mk{transform:scaleY(1.6)}
+.wc-word.whole{gap:0}
+.wc-word.whole .mk{opacity:0}
+.wc-word.whole .gl{color:#2F54EB}
+.wc-word::after{content:"";position:absolute;left:18%;right:18%;bottom:8px;height:24px;border:4px solid var(--mark);border-top:0;border-radius:0 0 60% 60%/0 0 100% 100%;opacity:0;transform:scaleX(.4);transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1)}
+.wc-word.whole::after{opacity:1;transform:none}
+.wc-hint{text-align:center;min-height:1.6em;margin:14px 0 16px;color:#454C72;font-size:1.02rem}
+.wc-hint b{color:#14193F}
+.wc-ctrl{display:flex;gap:10px;justify-content:center}
+.wc-key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(20,25,63,.14);font-size:.85rem;color:#6B7194}
+.wc-key span{display:flex;align-items:center;gap:8px}
+.k-dot{width:10px;height:10px;border-radius:50%;background:var(--mark)}
+.k-bar{width:22px;height:6px;border-radius:6px;background:var(--mark)}
+.hero-grid{align-items:center}
+@media (max-width:900px){.wordcard{margin:34px 8px 20px}}
+@media (max-width:640px){
+  .wordcard{border-radius:24px;padding:18px 14px}
+  .wc-word{min-height:150px;padding-top:14px}
+  .gl{font-size:4.6rem}
+  .mk{width:14px;height:14px}
+  .wc-ctrl .btn{flex:1;justify-content:center}
+  .wordcard::before{width:46%;right:-4%;top:-6%}
+  .wordcard::after{width:34%;left:-6%;bottom:-6%}
+}
+@media (prefers-reduced-motion:reduce){.gl,.mk,.wc-word,.wc-word::after{transition:none}}
+.wc-top span:first-child{min-width:0}
+
+/* ---------- ginger "Ask me anything" with WhatsApp mark, on every screen ---------- */
+.askpill{gap:9px}
+.awa{position:absolute;left:30px;top:26px;width:20px;height:20px;border-radius:50%;background:#25D366;display:grid;place-items:center;border:2px solid #F27A1A;z-index:2}
+.awa .ico{width:12px;height:12px;color:#fff}
+.askpill[aria-expanded=true] .awa{border-color:#14193F}
+@media (max-width:560px){
+  .dock #floatCta{display:none}
+  .dock{justify-content:flex-end}
+  .askpill{padding:5px 16px 5px 5px!important}
+  .aqt{display:block!important}
+  .aqt b{font-size:.95rem!important}
+  .aqt small{display:block!important;font-size:.7rem!important}
+}
+
+/* ---------- 10-second demo popup: a free class pass ---------- */
+.nudge-bg{position:fixed;inset:0;z-index:90;background:rgba(20,25,63,.5);opacity:0;transition:opacity .25s}
+.nudge-bg.in{opacity:1}
+.nudge{position:fixed;z-index:91;left:50%;top:50%;width:min(420px,calc(100% - 28px));transform:translate(-50%,-44%) rotate(-3deg) scale(.95);opacity:0;transition:opacity .25s,transform .5s cubic-bezier(.2,1.2,.3,1);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(20,25,63,.6)}
+.nudge.in{opacity:1;transform:translate(-50%,-50%)}
+.nd-x{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer}
+.nd-x:hover{background:rgba(255,255,255,.3)}
+.nd-x .ico{width:18px;height:18px}
+.tk{background:#2F54EB;color:#fff;position:relative}
+.tk-top{padding:24px 26px 20px;position:relative;overflow:hidden}
+.tk-top::after{content:"";position:absolute;right:-46px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:#FFC21A}
+.tk-top::before{content:"";position:absolute;right:52px;bottom:-26px;width:58px;height:58px;border-radius:50%;background:#FF6A55;z-index:1}
+.tk-brand{margin:0;font-weight:700;font-size:.82rem;opacity:.85;position:relative;z-index:2}
+.tk-title{margin:6px 0 4px;font:800 clamp(1.9rem,6vw,2.35rem)/1 var(--display);letter-spacing:-.02em;position:relative;z-index:2;max-width:8em}
+.tk-for{margin:0;font-weight:600;font-size:.92rem;opacity:.9;position:relative;z-index:2}
+.tk-perf{position:relative;height:0;border-top:2px dashed rgba(255,255,255,.45);margin:0 22px}
+.tk-perf::before,.tk-perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#fff}
+.tk-perf::before{left:-34px}.tk-perf::after{right:-34px}
+.tk-rows{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:14px 26px 18px;gap:10px}
+.tk-rows div{min-width:0}
+.tk-rows dt{font-size:.72rem;font-weight:700;opacity:.75;margin-bottom:3px}
+.tk-rows dd{margin:0;font-weight:700;font-size:.9rem;line-height:1.25}
+.nd-body{padding:22px 26px 20px}
+.nudge h3{font-size:1.45rem;line-height:1.15;margin:0 0 8px;color:#14193F}
+.nudge .nd-body p{margin:0;color:#454C72;line-height:1.55}
+.nd-act{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:20px}
+.nd-act .btn{justify-content:center;width:100%}
+.ndlater{appearance:none;background:none;border:0;padding:12px;font:600 .95rem var(--body);color:#6B7194;cursor:pointer;border-radius:12px}
+.ndlater:hover{color:#14193F}
+@media (max-width:640px){
+  .nudge{top:auto;bottom:12px;transform:translate(-50%,40px) rotate(-2deg)}
+  .nudge.in{transform:translate(-50%,0)}
+  .tk-rows dd{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){.nudge,.nudge-bg{transition:none}}
+
+/* ---------- "Ask me anything" as a thought cloud above the mascot ---------- */
+.askpill{background:#F27A1A!important;padding:6px!important;border-radius:50%!important;overflow:visible!important;width:62px;height:62px;justify-content:center}
+.askpill .askface{width:50px;height:50px}
+.askpill .aqt{display:none!important}
+.awa{left:38px;top:38px}
+.askpill::after{display:none!important}
+.askpill .shout{opacity:1!important;transform:none!important;pointer-events:none;right:-6px;bottom:calc(100% + 26px);background:#fff;color:#14193F;font:700 .95rem/1 var(--body);padding:14px 20px;border-radius:999px;box-shadow:0 12px 26px -12px rgba(20,25,63,.45);animation:cloudfloat 3.2s ease-in-out infinite!important;white-space:nowrap}
+.askpill .shout::before,.askpill .shout::after{content:"";position:absolute;background:#fff;border-radius:50%;z-index:-1}
+.askpill .shout::before{width:34px;height:34px;left:16px;top:-12px}
+.askpill .shout::after{width:26px;height:26px;left:44px;top:-8px}
+.askpill .shout i{position:absolute;right:20px;bottom:-14px;width:12px;height:12px;border-radius:50%;background:#fff;transform:none!important;box-shadow:10px 14px 0 -2px #fff}
+.askpill.shouting .shout{animation:cloudpop .6s cubic-bezier(.3,1.6,.5,1),cloudfloat 3.2s .6s ease-in-out infinite!important}
+.askpill[aria-expanded=true] .shout{opacity:0!important}
+@keyframes cloudfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cloudpop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.askpill .shout{animation:none!important}}
+.askpill .shout{isolation:isolate;z-index:3;padding:15px 22px 14px}
+.askpill .shout::before{width:40px;height:40px;left:18px;top:-16px}
+.askpill .shout::after{width:30px;height:30px;left:52px;top:-11px}
+.askpill .shout::before,.askpill .shout::after{z-index:-1}
+.tk-top::after{right:-80px;bottom:-96px;width:170px;height:170px}
+.tk-top::before{right:40px;bottom:-34px;width:52px;height:52px}
+.askpill .shout{box-shadow:none!important;filter:drop-shadow(0 0 1px rgba(20,25,63,.25)) drop-shadow(0 10px 16px rgba(20,25,63,.22))}
+.askpill .shout i{box-shadow:none}
+.askpill .shout b.t2{position:absolute;right:8px;bottom:-30px;width:8px;height:8px;border-radius:50%;background:#fff}
+
+/* popup, second step after "Maybe later" */
+.nd2{display:none;padding:26px 26px 20px}
+.nudge.step2 .tk,.nudge.step2 .nd-body{display:none}
+.nudge.step2 .nd2{display:block;animation:nd2in .4s cubic-bezier(.2,1.1,.3,1)}
+.nudge.step2 .nd-x{background:#F3F4FA;color:#14193F}
+@keyframes nd2in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.nd2-top{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.nd2-face{width:58px;height:58px;border-radius:50%;background:#F27A1A;display:grid;place-items:center;flex:none;padding:5px}
+.nd2-face>*{width:100%;height:100%;border-radius:50%;background:#fff}
+.nd2-cloud{position:relative;background:#FFF1E4;color:#14193F;font-weight:700;padding:11px 16px;border-radius:999px}
+.nd2-cloud::before{content:"";position:absolute;left:-10px;top:50%;width:12px;height:12px;border-radius:50%;background:#FFF1E4;transform:translateY(-50%)}
+.nd2 h3{font-size:1.45rem;line-height:1.15;margin:0 0 8px;color:#14193F}
+.nd2 p{margin:0;color:#454C72;line-height:1.55}
+.nudge .btn.wa{background:#1FA855;justify-content:center;gap:10px}
+.nudge .btn.wa:hover{background:#178F47}
+.nudge .btn.wa .ico{display:inline-block!important;width:20px;height:20px}
+.nd2-alt{display:block;text-align:center;padding:12px;font-weight:700;color:#2F54EB;text-decoration:none}
+.nd2-alt:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.nudge.step2 .nd2{animation:none}}
+
+/* ---------- UI polish (kept from the live version) ---------- */
+/* desktop header already carries the booking CTA, so the floating one is not needed there */
+@media (min-width:901px){.dock #floatCta{display:none}.dock{gap:0}}
+/* hero scribble no longer cuts through the last letter of "phonics" */
+.circ{padding:0 .16em 0 .2em;margin-right:-.15em}
+.circ svg{left:-6%;width:118%}
+@media (max-width:640px){.circ{padding:0 .3em 0 .2em;margin-right:-.28em}.circ svg{left:-5%;width:112%}}
+.wc-hint small{display:block;margin-top:6px;font-size:.82rem;color:#B3200F}
+
+/* ---------- letter sounds, in QRead's teaching order ---------- */
+.ticker{background:#fff!important;padding:30px 0 34px!important;overflow:visible!important}
+.tk5-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.ticker .cap{margin:0!important;font:700 1.05rem var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:#14193F!important}
+.tk5-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:.85rem;color:#6B7194}
+.tk5-key span{display:flex;align-items:center;gap:6px}
+.tk5-key .kv{font:700 1rem var(--lit);color:#FF6A55}
+.tk5-key .kd{width:8px;height:8px;border-radius:50%;background:#14193F;opacity:.75}
+.tk5-key .kb{width:18px;height:5px;border-radius:5px;background:#14193F;opacity:.75}
+.ticker{overflow:hidden!important}
+.ticker .track{--g:12px;display:flex!important;gap:var(--g);width:max-content!important;margin:0;padding:0!important;animation:tkflow 60s linear infinite!important}
+.ticker:hover .track{animation-play-state:paused!important}
+@keyframes tkflow{to{transform:translateX(calc(-50% - var(--g) / 2))}}
+.ticker .track span.lt5{flex:none;min-width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 18px 11px!important;border:1px solid rgba(20,25,63,.12)!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;color:#14193F!important;font:inherit}
+.ticker .track span.lt5 b{font:700 1.9rem/1 var(--lit);color:inherit}
+.ticker .track span.lt5 i{width:7px;height:7px;border-radius:50%;background:#14193F;opacity:.75}
+.ticker .track span.lt5.two i{width:22px;height:5px;border-radius:5px}
+.ticker .track span.lt5.v{color:#FF6A55!important;background:#FFF5F2!important;border-color:rgba(255,106,85,.3)!important}
+.ticker .track span.lt5.v i{background:#FF6A55;opacity:1}
+@media (max-width:640px){
+  .ticker .track{--g:8px;animation-duration:48s!important}
+  .ticker .track span.lt5{min-width:56px;padding:9px 12px 8px!important;border-radius:12px!important;gap:6px}
+  .ticker .track span.lt5 b{font-size:1.45rem}
+  .tk5-head{margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none!important;flex-wrap:wrap;width:auto!important}}
+
+/* ---------- trust section near the top of Home ---------- */
+.trust5{background:#fff;padding-block:clamp(56px,7vw,100px)}
+.t5-head{display:flex;gap:20px;align-items:flex-start;max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
+.t5-head .pr-seal{flex:none;margin:4px 0 0}
+.t5-head .lead{margin-top:12px}
+.t5-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.t5-note{background:#14193F;border-radius:30px;padding:clamp(20px,3vw,32px)}
+.t5-note .note-paper{background:#FFFBF2;color:#14193F;border-radius:6px 6px 6px 24px;padding:26px 26px 22px;rotate:-1.2deg;box-shadow:0 20px 34px -22px rgba(0,0,0,.6)}
+.t5-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.t5-wa{display:flex;align-items:center;gap:8px;min-height:44px;color:#DADDF2;font-weight:600;text-decoration:none}
+.t5-wa .ico{width:19px;height:19px;color:#3DDC84}
+.t5-wa:hover{color:#fff}
+.t5-list .pr-list li:first-child{padding-top:4px}
+.endcta{padding-block:clamp(40px,6vw,80px)}
+.endcta-in{background:#14193F;color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.endcta-in h2{color:#fff;margin:0;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.08;max-width:16ch}
+.endcta-act{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.endcta .note-wa{color:#C9CCE6;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none}
+.endcta .note-wa .ico{width:18px;height:18px;color:#3DDC84}
+@media (max-width:900px){.t5-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .t5-head{flex-direction:column;gap:14px}
+  .t5-note{border-radius:24px;padding:18px 16px 22px}
+  .t5-note .note-paper{padding:20px 18px 16px;rotate:-.8deg}
+  .t5-act .btn{width:100%;justify-content:center}
+  .endcta-in{border-radius:24px}
+  .endcta-act,.endcta-act .btn{width:100%;justify-content:center}
+}
+
+/* header: room for "Our promise" without wrapping */
+.links a{white-space:nowrap}
+@media (min-width:861px){.hdr .logo-tag{display:none}}
+@media (max-width:1399px) and (min-width:861px){
+  .nav-cta .long{display:none}.nav-cta .short{display:inline}
+  .links a{padding-inline:12px}
+}
+@media (max-width:1040px) and (min-width:861px){.links a[href="#parent-dashboard"]{display:none}}
+@media (max-width:960px) and (min-width:861px){.links a[href="#how-it-helps"]{display:none}}
+
+/* ---------- buttons stay put: no lift, no pull, no sliding arrow ---------- */
+.btn,.btn:hover,.btn:focus-visible,.fab,.fab:hover,.nav-cta,.nav-cta:hover{transform:none!important;translate:none!important}
+.btn .ico,.btn:hover .ico,.btn:active .ico{transform:none!important}
+.btn:active,.fab:active{transform:scale(.97)!important;transition-duration:.08s}
+.btn{transition:background-color .2s,color .2s,box-shadow .2s,transform .12s!important}
+
+/* booking: WhatsApp buttons after sending */
+.btn.wa-send{background:#1FA855!important;color:#fff!important}
+.btn.wa-send:hover{background:#178F47!important}
+.formmsg .btn.wa-send{display:inline-flex;margin:12px 0 4px}
+.done-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.done-fine{text-align:center;color:#6B7194;font-size:.88rem;margin-top:10px}
+@media (max-width:640px){.done-act .btn{width:100%;justify-content:center}}
