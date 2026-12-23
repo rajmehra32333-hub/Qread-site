@@ -412,7 +412,16 @@
   var cSel = $('#country'), aSel = $('#childAge');
   if (cSel) COUNTRIES.forEach(function (c) { var o = document.createElement('option'); o.value = o.textContent = c; cSel.appendChild(o); });
   if (aSel) { for (var a = 3; a <= 10; a++) { var o = document.createElement('option'); o.value = String(a); o.textContent = a + ' years'; aSel.appendChild(o); } var o2 = document.createElement('option'); o2.value = '11+'; o2.textContent = '11 or older'; aSel.appendChild(o2); }
-  var CFG = { phone: '919205657151', base: 'Asia/Kolkata', slotsIST: ['10:00', '12:00', '16:00', '18:00', '19:30'], daysOffIST: [0], days: 14, leadHours: 12 , sb: { url: '', key: '' } };
+  var CFG = { phone: '919205657151', base: 'Asia/Kolkata', slotsIST: ['10:00', '12:00', '16:00', '18:00', '19:30'], daysOffIST: [0], days: 14, leadHours: 12 , sb: { url: 'https://ligkfteigomupiaxtyiz.supabase.co', key: 'sb_publishable_b_ALGMwqr7f6_fj2Q8D3lg_aGZkgjt5' } };
+
+  /* ---------- visit counter: only on the live site ---------- */
+  if (!window.claude && /(^|\.)qread\.in$/.test(location.hostname)) {
+    fetch(CFG.sb.url + '/rest/v1/site_visits', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CFG.sb.key, Prefer: 'return=minimal' },
+      body: JSON.stringify({ page: location.pathname.slice(0, 200) })
+    }).catch(function () { });
+  }
   var sel = { day: '', t: 0 };
   var tzEl = $('#tz');
   try { if (tzEl && !tzEl.value) tzEl.value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { }
