@@ -117,7 +117,7 @@ async function renew(){const r=await fetch(SB+'/auth/v1/token?grant_type=refresh
 const need=async r=>{if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error_description||j.msg||j.message||j.error||('Error '+r.status))}return r};
 async function cloudLogin(login,password){
   session=null;
-  const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json'},body:JSON.stringify({email:login+'@teacher.qread.in',password})});
+  const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json'},body:JSON.stringify({email:login==='qreadadmin'?'hello@qread.in':login.includes('@')?login:login+'@teacher.qread.in',password})});
   if(r.status===400)throw new Error('Wrong login ID or password');
   await need(r);session=await r.json();return cloudLoad()}
 const person=p=>({id:p.id,n:p.name,login:p.login,access:p.access||{},scope:p.scope,active:p.active});
