@@ -1,0 +1,1 @@
+Sounds: from the game-sound-effects package (https://github.com/ChrisWu132/game-sfx), released there as CC0. Xylophone notes made for QRead.
