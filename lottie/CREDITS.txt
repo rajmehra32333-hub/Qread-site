@@ -1,0 +1,2 @@
+Animated Noto Emoji by Google, CC BY 4.0 (https://googlefonts.github.io/noto-emoji-animation/).
+Player: lottie-web, MIT licence.
