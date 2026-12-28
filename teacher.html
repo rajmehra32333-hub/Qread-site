@@ -271,9 +271,21 @@ p.lab{margin:10px 0 4px;font-weight:700;font-size:13px}
 .ord.moving,.ord.moving .ordr{cursor:grabbing}
 .ord.moving .ordr:not(.up){transition:transform .15s}
 .ordr.up{position:relative;z-index:2;background:#fff;box-shadow:0 8px 20px rgba(16,24,40,.2)}
+
+/* pictures in games: always whole, never outside their card */
+.stage:is([data-game=drag],[data-game=build],[data-game=sounds]) .bob{box-sizing:border-box;padding-top:2.4cqw!important}
+.stage div.bob>img{display:block;margin:auto;max-width:100%;max-height:100%;object-fit:contain}
+.stage button img{object-fit:contain}
+.stage:is([data-game=find],[data-game=sort]) button img:not(.mini){max-width:92%;max-height:72%}
+.stage img.mini,.stage button img.mini{width:1.45em;height:1.45em;max-width:none;max-height:none;object-fit:contain;vertical-align:-.45em;display:inline-block;margin:0}
+
+.artnew{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border:1px solid #C7D0F5;background:#F5F7FF}
+.artnew img{width:56px;height:56px;object-fit:contain}
+.artnew>div{flex:1 1 260px}
+.artnew .mute{display:block;font-size:13.5px;margin-top:2px}
 </style>
 </head><body>
-<div id="login"><div class="lg"><div class="lg-art"><div class="lg-brand"><span id="lglogo"></span>QRead</div><canvas id="lgg" width="520" height="520" aria-hidden="true"></canvas><p>Where Curiosity Meets Reading</p></div><form class="lg-form" id="lf"><h2>Welcome back</h2><p class="mute">Log in to your teaching space</p><label for="u">Login ID</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your login ID" required><label for="pw">Password</label><div class="lg-pw"><input id="pw" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" id="eye" aria-pressed="false">Show</button></div><div id="err" role="alert"></div><button class="p">Log in</button><small class="mute" style="margin-top:14px;font-size:11px">Emoji art: Twemoji, CC BY 4.0</small></form></div></div>
+<div id="login"><div class="lg"><div class="lg-art"><div class="lg-brand"><span id="lglogo"></span>QRead</div><canvas id="lgg" width="520" height="520" aria-hidden="true"></canvas><p>Where Curiosity Meets Reading</p></div><form class="lg-form" id="lf"><h2>Welcome back</h2><p class="mute">Log in to your teaching space</p><label for="u">Login ID</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your login ID" required><label for="pw">Password</label><div class="lg-pw"><input id="pw" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" id="eye" aria-pressed="false">Show</button></div><div id="err" role="alert"></div><button class="p">Log in</button><small class="mute" style="margin-top:14px;font-size:11px">Pictures: Fluent Emoji (Microsoft, MIT), OpenClipart, Twemoji (CC BY 4.0)</small></form></div></div>
 <div id="app"><aside id="side"></aside><div id="shade"></div><div style="min-width:0"><header><button id="burger" aria-label="Menu"></button><h1 id="title"></h1><input id="q" type="search" placeholder="Search" aria-label="Search"></header><main id="main"></main></div></div>
 <div id="over"></div><div id="ghost"></div><div id="toast" role="status"></div>
 <script>
@@ -489,11 +501,11 @@ shuffle(w).forEach((it,i)=>{const b=add(face(it),at(60,18+i*h,28,h-2));b.onclick
 if(T==='memory'){const cardBack=heroImg(d)?`<img src="${d.hero}" alt="">`:'<span class="ic">❓</span>';head('Find the pairs');const w=items(d.words,P).slice(0,6),all=shuffle(w.flatMap(it=>[{it,pic:1},{it}]));let open=[],left=w.length,cols=all.length>8?4:Math.ceil(all.length/2),rows=Math.ceil(all.length/cols),cw=88/cols,rh=80/rows;
 all.forEach((c,i)=>{const b=add(cardBack,at(6+(i%cols)*cw,17+Math.floor(i/cols)*rh,cw-1.5,rh-2,'background:var(--sun)'));b.onclick=()=>{if(open.length>1||b.dataset.used)return;b.dataset.used=1;b.innerHTML=c.pic?face(c.it):`<span style="font-size:3.4cqw">${esc(c.it.w)}</span>`;b.style.background='#fff';anim(b,'pulse');open.push({b,c});if(open.length===2){const[a,z]=open;if(a.c.it===z.c.it){[a.b,z.b].forEach(x=>x.style.background='#9df0bd');open=[];if(!--left)win()}else setTimeout(()=>{[a.b,z.b].forEach(x=>{delete x.dataset.used;x.innerHTML=cardBack;x.style.background='var(--sun)'});open=[]},1100)}}})}
 if(T==='sort'){head('Drag it to a basket, or tap the basket');const q=shuffle([...items(d.yes,P).map(x=>({...x,side:0})),...items(d.no,P).map(x=>({...x,side:1}))]);let k=0;const card=add('',at(40,18,20,32));const show=()=>{const it=q[k];card.style.display=it?'':'none';if(it){card.innerHTML=face(it)+`<span class="wd">${esc(it.w)}</span>`;anim(card,'pulse')}};show();
-[d.l,d.r].forEach((name,side)=>{const got=[];const b=add('',at(side?56:6,55,38,41,`background:${side?'#ffc9bd':'#c5d0ff'}`));b.dataset.side=side;const draw=()=>b.innerHTML=`<span style="font-size:3cqw">🧺 ${esc(name)}</span><span style="font-size:3.6cqw">${got.join(' ')}</span>`;draw();b.onclick=()=>{const it=q[k];if(!it)return;if(it.side===side){got.push(esc(it.ic));draw();anim(b,'pulse');k++;show();if(k===q.length)win()}else{anim(card,'shake')}}});card.style.touchAction='none';drag(card,'✋',el=>el?.closest('[data-side]')?.click())}
+[d.l,d.r].forEach((name,side)=>{const got=[];const b=add('',at(side?56:6,55,38,41,`background:${side?'#ffc9bd':'#c5d0ff'}`));b.dataset.side=side;const draw=()=>b.innerHTML=`<span style="font-size:3cqw">🧺 ${esc(name)}</span><span style="font-size:3.6cqw">${got.join(' ')}</span>`;draw();b.onclick=()=>{const it=q[k];if(!it)return;if(it.side===side){got.push(it.pic?`<img class="mini" src="${it.pic}" alt="">`:esc(it.ic));draw();anim(b,'pulse');k++;show();if(k===q.length)win()}else{anim(card,'shake')}}});card.style.touchAction='none';drag(card,'✋',el=>el?.closest('[data-side]')?.click())}
 if(T==='find'){head(d.q);const all=shuffle([...items(d.answer,P).slice(0,1).map(x=>({...x,ok:1})),...items(d.others,P)]).slice(0,4),w=Math.min(28,92/all.length);
 all.forEach((it,i)=>{const b=add(face(it)+`<span class="wd">${esc(it.w)}</span>`,at(50-all.length*w/2+i*w+1,32,w-2,48),'bob');b.style.animationDelay=-i*.6+'s';b.onclick=()=>{if(it.ok){b.style.background='#9df0bd';b.className='pulse';win()}else{anim(b,'shake');b.style.opacity=.45}}})}
 if(T==='wheel'){const w=items(d.words,P).slice(0,8),n=w.length,col=['#ff8a75','#8ea2ff','#ffd34d','#c59bff','#6fdc9c','#7fd8f5','#ffb070','#f7a1cf'];head('Tap the wheel to spin');let turn=0,busy=0;
-const wheel=add(w.map((it,i)=>`<span style="position:absolute;left:50%;top:50%;font-size:2.6cqw;white-space:nowrap;transform:translate(-50%,-50%) rotate(${(i+.5)*360/n}deg) translateY(-13cqw)">${esc(it.ic)} ${esc(it.w)}</span>`).join(''),`left:8%;top:17%;width:42%;aspect-ratio:1;border-radius:50%;background:conic-gradient(${w.map((x,i)=>`${col[i]} ${i*360/n}deg ${(i+1)*360/n}deg`).join(',')});transition:transform 3s cubic-bezier(.2,.7,.1,1)`);
+const wheel=add(w.map((it,i)=>`<span style="position:absolute;left:50%;top:50%;font-size:${it.w.length>6?2.05:2.6}cqw;white-space:nowrap;transform:translate(-50%,-50%) rotate(${(i+.5)*360/n}deg) translateY(-13cqw)">${it.pic?`<img class="mini" src="${it.pic}" alt="">`:esc(it.ic)} ${esc(it.w)}</span>`).join(''),`left:8%;top:17%;width:42%;aspect-ratio:1;border-radius:50%;background:conic-gradient(${w.map((x,i)=>`${col[i]} ${i*360/n}deg ${(i+1)*360/n}deg`).join(',')});transition:transform 3s cubic-bezier(.2,.7,.1,1)`);
 add('▼','left:26%;top:13%;width:6%;font-size:5cqw;text-align:center;z-index:2;pointer-events:none','','div');const res=add('<span class="ic">❓</span>',at(60,28,30,45));
 wheel.onclick=()=>{if(busy)return;busy=1;res.innerHTML='<span class="ic">…</span>';const i=Math.random()*n|0;turn+=1800-(turn%360)+(360-(i+.5)*360/n);wheel.style.transform=`rotate(${turn}deg)`;setTimeout(()=>{busy=0;res.innerHTML=face(w[i])+`<span style="font-size:4cqw">${esc(w[i].w)}</span>`;anim(res,'pulse');confetti(st)},3100)}}
 if(T==='box'){head('Choose a box');const w=shuffle(items(d.words,P).slice(0,10));let left=w.length;const cols=Math.min(5,Math.ceil(w.length/2)),bw=90/cols;
@@ -1801,7 +1813,7 @@ m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go('Courses',{c:b.datase
 const items_=c.lessons.flatMap(l=>l.acts.map((act,i)=>({c,l,act,i}))),ss=studentsIn(c),others=mine(D.students).filter(s=>!ss.includes(s));
 m.innerHTML=`<div class="row between"><div class="row"><button id="bk" aria-label="Back to courses">${ic('back')}</button><h2 style="margin:0">${esc(c.name)}</h2><span class="tag">${lv(c.level)[2]}</span></div><div class="row"><button class="p" id="av">${ic('video')}Add video</button><button id="ag">${ic('game')}Add game</button></div></div>
 <div class="two" style="margin-top:8px"><section><h2>Lessons</h2><div class="grid">${items_.map(tile).join('')||'<div class="card mute">No lessons yet. Add a video or a game.</div>'}</div></section><section><h2>Students</h2><div class="card list">${ss.map(s=>`<div>${esc(s.n)}</div>`).join('')||'<span class="mute">No students yet.</span>'}${others.length?`<div><select id="as" aria-label="Add a student">${opts([['','Add a student…'],...others.map(s=>[s.n,s.n])])}</select></div>`:''}</div></section></div>`;
-wireTiles(m);$('#bk').onclick=()=>go('Courses');$('#av').onclick=()=>newVideo(c);$('#ag').onclick=()=>newGame(c);if($('#as'))$('#as').onchange=e=>{D.students.find(s=>s.n===e.target.value).cur=c.id;save();render()}}
+artOffer(m,c);wireTiles(m);$('#bk').onclick=()=>go('Courses');$('#av').onclick=()=>newVideo(c);$('#ag').onclick=()=>newGame(c);if($('#as'))$('#as').onchange=e=>{D.students.find(s=>s.n===e.target.value).cur=c.id;save();render()}}
 const niceDay=d=>{if(d===day(0))return'Today';if(d===day(1))return'Tomorrow';const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})},niceTime=t=>{const[h,n]=String(t||'').split(':').map(Number);return isNaN(h)?String(t||''):(h%12||12)+':'+String(n||0).padStart(2,'0')+(h<12?' am':' pm')};
 function Home(m){const up=mine(D.classes).filter(c=>c.date>=day(0)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),st=mine(D.students),fb=D.feedback.filter(f=>seeAll()||f.t===me.login),avg=fb.length?(fb.reduce((a,f)=>a+ +f.rating,0)/fb.length).toFixed(1)+' ★':'–',tasks=D.tasks.filter(t=>t.status!=='Done'&&(seeAll()||t.t===me.login));
 const owed=inr(D.invoices.filter(i=>i.status!=='Paid').reduce((a,i)=>a+ +i.amt,0)),today=up.filter(c=>c.date===day(0)).length,hour=new Date().getHours(),hello=hour<12?'Good morning':hour<17?'Good afternoon':'Good evening',first=String(me.n||'').split(' ')[0];
@@ -1968,6 +1980,74 @@ if(games==='none')made.data.scenes=made.data.scenes.filter(s=>s.k!=='game');
 const extra=games==='same'?x.l.acts.filter(a=>a.type!=='film').map(a=>{const c=JSON.parse(JSON.stringify(a));c.id=id();if(bg)c.theme='bg:'+bg;const holder=fillTemplate({id:'h',title:'h',data:{scenes:[{k:'game',data:{},items:[],game:c}]}},from,to,words).act.data.scenes[0].game;return holder}):[];
 create($('#nlv').value,made,'Videos');if(extra.length){findL(open.l).l.acts.push(...extra);save();render()}const tips=[note.voice&&`Record the voice again on ${note.voice} slide(s). The old recording said the old letter.`,note.pics&&'Uploaded or animated pictures stayed as they were. Click one and choose “Change picture”.',note.action&&'Check the action on the “Do the action” slide.',words.some(([o,n])=>o.startsWith(from)&&n.toLowerCase()===o)&&`Some words still start with ${from}. Click them to change.`].filter(Boolean);
 modal('Your new lesson is ready',`<p>Every slide can be changed. Look through them once before class.</p>${tips.length?'<ul>'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':''}<button class="p wide" id="tok">Show my slides</button>`);$('#tok').onclick=close}}
+/* clearer pictures for the ready-made letter lessons: offered in the course, applied only when the teacher taps the button */
+const ART='lesson-art/',ART_LETTERS='INCKEHRMDGOULFBJZWVYXQ',artUrl=n=>ART+n+'.webp';
+const ART_WORD={can:'tin',ran:'run',fun:'party',buzz:'bee',win:'trophy','yo-yo':'yoyo',quack:'duck',tap:'tap'};
+const ART_ALL='insect iguana ill sit tap pit moon pig tree nose net nut bus leaf egg nap pin tin car cat cap cake sun ball kite key kangaroo elephant envelope dog fish hat ten pen house horse hen hit rabbit rainbow robot rat trip mango monkey van duck drum dad red sad goat grapes gift dig tag octopus ox otter hot pot umbrella up uncle lion lemon leg lip log frog flower fin fan banana bat bed juice jet jeans zebra zip zero zap watch whale worm web wet violin volcano vet vest yarn yacht box fox six queen question quiet quilt quit quiz'.split(' ');
+const wordArt=w=>{w=w.toLowerCase();const n=ART_WORD[w]||(ART_ALL.includes(w)?w:'');return n&&artUrl(n)};
+const ART_READ={'a pin':'pin','a tin':'tin','a tap':'tap','the sun':'sun','the pan':'pan','the ant':'ant','it is a cat':'cat','it is a cup':'cup','it is a cap':'cap','see the kite':'kite','see the sun':'sun','see the ant':'ant','help me':'help','hug me':'hug','feed me':'feed','he can hop':'hop','he is hot':'hot','he has a hat':'hat','she can run':'shecanrun','she is sad':'sad','she has a rose':'rose','we can sing':'sing','we can clap':'clap','we can read':'read','to the park':'slide','to the zoo':'lion','to bed':'bed','go up':'up','go in':'door','go home':'house','on the mat':'mat','on the bus':'bus','on the bed':'bed','up the hill':'hill','up the tree':'tree','up in the sky':'cloud','i like milk':'milk','i like jam':'jam','i like cake':'cake','for mum':'mum','for dad':'dad','for me':'gift','by the sea':'sea','by the door':'door','by the bed':'bed','i can jump':'jump','i can draw':'draw','i can swim':'swim','no rain':'norain','no shoes':'noshoes','no ball':'noball','it was hot':'sun','it was wet':'wet','it was fun':'party','you run':'run','you are kind':'heart','you and me':'friends','yes, i can':'thumbsup','yes, please':'please','yes, it is':'tick','this is a box':'box','this is a fox':'fox','this is six':'six','look up':'up','look at me':'eyes','look, a duck':'duck'};
+const ART_END={'🏆':'trophy','🌈':'rainbow','🍦':'icecream','🎁':'gift','🚀':'rocket','⭐':'star','🦄':'unicorn','🍭':'lollipop','🧁':'cupcake','🌟':'glowstar','🎉':'party','🍩':'donut','🐣':'chick','🎠':'carousel','🪁':'kite','👑':'crown','🍓':'jam','🦋':'butterfly','🐬':'dolphin','🎨':'paint','🥇':'medal','🎊':'confetti','🎈':'balloon'};
+/* six ways to show a picture; every one has room for the whole picture inside it */
+const ART_FRAMES=[
+{card:1,w:372,h:500,cy:308,py:240,pic:290,ty:490},
+{v:'circle',w:388,h:388,cy:238,py:238,pic:258,ty:512},
+{v:'hexagon',w:396,h:372,cy:234,py:234,pic:258,ty:512},
+{v:'round',w:372,h:366,cy:232,py:232,pic:300,ty:512},
+{v:'bubble',w:384,h:430,cy:256,py:208,pic:272,ty:528},
+{v:'cloud',w:404,h:400,cy:240,py:240,pic:240,ty:514}];
+const ART_SOFT=['#FFF3D6','#E3EEFF','#FFE4EF','#E1F8E6','#EEE5FF','#FFEBDD'],ART_LINE=['#F2B632','#5B7FF0','#E86A9A','#3BA96B','#8A63E8','#F08A4B'];
+const artLetter=l=>{const m=/^Lesson: letter ([A-Z])$/.exec(l?.name||'');return m&&ART_LETTERS.includes(m[1])?m[1]:''};
+const artScenes=l=>(l.acts||[]).filter(a=>a.type==='film').flatMap(a=>a.data.scenes||[]);
+const needsArt=l=>!!artLetter(l)&&artScenes(l).some(s=>(s.items||[]).some(o=>o.type==='emoji'));
+function restyleLesson(src){
+const l=JSON.parse(JSON.stringify(src)),L=artLetter(l),n=ART_LETTERS.indexOf(L),z=n<0?0:n,isQ=L==='Q',q=isQ?'qu':L.toLowerCase();
+const mk=(type,o)=>({id:id(),type,trig:'with',...o}),pic=(name,x,y,size,o={})=>mk('image',{v:artUrl(name),x,y,size,...o});
+const shape=(v,x,y,w,h,color,o={})=>mk('shape',{v,x,y,size:w,r:h/w,color,line:'none',...o}),text=(v,x,y,size,o={})=>mk('text',{v,x,y,size,color:'#14193F',...o});
+const g=document.createElement('canvas').getContext('2d'),fit=(v,size,max)=>{g.font=`800 ${size}px ${FONT}`;const w=g.measureText(v).width;return w>max?Math.floor(size*max/w):size};
+for(const a of l.acts){if(a.type!=='film')continue;const S=a.data.scenes;
+for(const s of S){const I=s.items||[],em=I.filter(o=>o.type==='emoji'),labels=I.filter(o=>o.type==='shape'&&o.v==='round'&&o.text&&!o.wide);
+if(isQ&&s.hl==='q')s.hl='qu';if(isQ)s.theme='Polka';
+/* the question line and Ginger are there from the start, then the parts come in */
+{const lead=I.filter(o=>o.type==='ginger'&&o.size<150||o.wide);if(lead.length>1&&s.data?.sound)s.items=[...lead,...I.filter(o=>!lead.includes(o))]}
+/* three picture words */
+if(em.length===3&&labels.length===3){const F=ART_FRAMES[z%6];let words=labels.map(o=>o.text);if(isQ)words=['queen','quilt','question'];
+const rest=I.filter(o=>!em.includes(o)&&!labels.includes(o)&&!(o.type==='shape'&&!o.wide));const fx=rest.filter(o=>o.type==='fx'),base=rest.filter(o=>o.type!=='fx'),out=[...base];
+words.forEach((w,i)=>{const x=[232,640,1048][i],c=ART_SOFT[(z+i*2)%6],e=ART_LINE[(z+i*2)%6];
+out.push(F.card?mk('box',{x,y:F.cy,size:F.w,r:F.h/F.w,color:c,round:40,trig:''}):shape(F.v,x,F.cy,F.w,F.h,'#FFFFFF',{line:e,trig:''}));
+out.push(pic(wordArt(w).slice(ART.length,-5),x,F.py,F.pic));
+out.push(F.card?text(w,x,F.ty,fit(w,74,330)):shape('round',x,F.ty,340,96,c,{text:w}))});
+s.items=[...out,...fx];continue}
+/* read together: words on the left, one big picture on the right */
+if(em.length===1&&/pointing to each one/.test(s.note||'')){const t=I.find(o=>o.type==='text'),name=t&&ART_READ[t.v.toLowerCase()];if(!name)continue;const k=S.indexOf(s),v=['round','cloud','bubble','hexagon'][(z+k)%4],c=ART_SOFT[(z+k)%6],e=ART_LINE[(z+k)%6];
+const [w,h,cy,ty,room]={round:[560,330,300,300,480],cloud:[640,430,300,300,440],bubble:[570,420,320,274,490],hexagon:[640,390,300,300,430]}[v];
+const rest=I.filter(o=>o!==t&&o!==em[0]&&!(o.type==='shape'&&!o.wide)),fx=rest.filter(o=>o.type==='fx'),base=rest.filter(o=>o.type!=='fx');
+s.items=[shape(v,345,cy,w,h,'#FFFFFF',{line:e}),...base,{...t,x:345,y:ty,size:fit(t.v,104,room)},mk('box',{x:950,y:300,size:500,r:1,color:c,round:56,trig:''}),pic(name,950,300,400),...fx];continue}
+/* goodbye and anything else that still has a small picture */
+for(const o of em){const name=ART_END[o.v]||Object.keys(ART_END).map(k=>k.replace(/\ufe0f/g,'')===o.v.replace(/\ufe0f/g,'')&&ART_END[k]).find(Boolean);if(name){o.type='image';o.v=artUrl(name);o.size=330;o.y=410}}
+/* letters and sight words sit in shapes that have room for them */
+for(const o of I){if(o.type!=='shape'||o.wide)continue;const word=I.find(t=>t.type==='text'&&Math.abs(t.x-o.x)<60&&Math.abs(t.y-o.y)<60);if(!word)continue;o.line=ART_LINE[z%6];if(!['star','heart'].includes(o.v))continue;const big=o.size>500;o.v=big?'round':z%2?'circle':'hexagon';o.x=word.x;if(big){o.size=620;o.r=.68}else{o.size=400;o.r=z%2?1:.95;o.y=word.y}}
+if(s.game){const G=s.game.data;if(isQ)for(const k of Object.keys(G)){if(typeof G[k]!=='string')continue;if(k==='rule'||k==='q')G[k]=G[k].replace(/ q(?=\?|$)/,' qu')}
+if(isQ&&G.yes)G.yes='queen 👸,question ❓,quilt 🛏️,quiet 🤫';if(isQ&&s.game.type==='find')G.answer='quilt 🛏️';if(isQ&&G.words)G.words='quit 🛑,quiz 📝,quack 🦆';
+if(L==='F'&&G.words)G.words=G.words.replace(/fog \S+/,'fan 🪭');
+const pics={...(G.pics||{})};for(const k of['words','yes','no','answer','others'])if(G[k])for(const it of items(G[k])){const u=wordArt(it.w);if(u&&!pics[it.w.toLowerCase()]&&it.w.length>1)pics[it.w.toLowerCase()]=u}if(Object.keys(pics).length)G.pics=pics}}
+/* q always comes with u: teach the pair, then practise /kw/ */
+if(isQ&&!S.some(s=>s.rule==='qu')){const card=S.find(s=>(s.items||[]).some(o=>o.type==='text'&&o.v==='Q q')),snd=S.find(s=>s.data?.sound==='q'),theme=S[0].theme;if(card){card.hl='';card.note='This is the letter Q. Show the capital and small letter, and trace it in the air.'}
+if(snd){snd.data.sound='qu';snd.note='Say /k/ and /w/ quickly together: /kw/. Child repeats three times. Keep it short: not “kuh-wuh”.';for(const o of snd.items){if(o.type==='box')o.color='#FFFFFF';if(o.type==='text'&&o.v==='q'){o.v='qu';o.size=o.size>100?190:62}if(o.wide&&o.text)o.text='What sound does qu make? /kw/'}
+const ball=(v,x,c,size,trig)=>[mk('shape',{v:'circle',x,y:285,size,r:1,color:c,line:'none',anim:'pop',trig}),text(v,x,280,size*.62,{color:'#FFFFFF',anim:'pop'})];
+const rule={id:id(),k:'blank',rule:'qu',theme,hl:'',hlc:'#ff6a55',say:'',sec:9,data:{},note:'Phonics rule: in English words q is followed by u. Together they are one sound, /kw/, as in queen. Press Next to bring in each part.',items:[
+mk('ginger',{x:95,y:640,size:120,anim:'none'}),shape('round',710,650,1060,84,'#FFFFFF',{wide:true,text:'q and u stick together. They say /kw/',anim:'none'}),
+...ball('q',200,'#2F54EB',230,'with'),text('+',375,285,120,{trig:''}),...ball('u',550,'#FF6A55',230,'with'),text('=',725,285,120,{trig:''}),
+mk('box',{x:1000,y:285,size:380,r:.74,color:'#FFF3D6',round:48,anim:'pop',trig:'with'}),text('qu',1000,272,200,{color:'#7B3FF2',anim:'pop'}),mk('fx',{v:'stars',x:-999,y:-999,sfx:'clap',trig:''})]};
+S.splice(S.indexOf(snd),0,rule)}}}
+for(const a of l.acts)if(isQ&&a.type==='film')a.data.bg='Polka';
+return l}
+let artUndo=null;
+function artOffer(host,c){if(!admin()||!can('lessons','edit'))return;const todo=(c.lessons||[]).filter(needsArt),undo=artUndo?.c===c.id;if(!todo.length&&!undo)return;
+const b=document.createElement('div');b.className='card artnew';b.innerHTML=undo?`<div><b>New pictures are in ${artUndo.n} lessons</b><span class="mute">Open any lesson to check it. You can go back if you do not like them.</span></div><button type="button" id="artundo">Undo</button>`:`<img src="${artUrl('queen')}" alt=""><div><b>Clear new pictures are ready for ${todo.length} letter lessons</b><span class="mute">Bigger pictures that stay inside their shapes, and the qu rule in lesson Q. S, A, T and P are not changed.</span></div><button type="button" id="artsee">See one</button><button type="button" class="p" id="artgo">Use new pictures</button>`;host.prepend(b);
+const go=b.querySelector('#artgo'),see=b.querySelector('#artsee'),un=b.querySelector('#artundo');
+if(see)see.onclick=()=>{const l=restyleLesson(todo.find(l=>artLetter(l)==='Q')||todo[0]);{const A=l.acts.find(a=>a.type==='film');over.style.display='grid';over.innerHTML=`<div class="box"><div class="row between" style="margin-bottom:8px"><b>${esc(l.name)} with new pictures</b><button id="x">Close</button></div><div class="stage" id="artplay"></div></div>`;$('#x').onclick=close;playFilm($('#artplay'),A,()=>{})}};
+if(go)go.onclick=()=>{const old=new Map;todo.forEach(l=>{old.set(l.id,JSON.stringify(l));Object.assign(l,restyleLesson(l))});artUndo={c:c.id,n:todo.length,old};save();render();toast('Done. New pictures are in '+todo.length+' lessons.')};
+if(un)un.onclick=()=>{c.lessons.forEach(l=>{const o=artUndo.old.get(l.id);if(o)Object.assign(l,JSON.parse(o))});artUndo=null;save();render();toast('Your earlier pictures are back.')}}
 /* ---------- download as PowerPoint, PDF or video ---------- */
 function downloadChooser(A){if(!A.data.scenes.length)return;modal('Download',`<div class="pick"><button data-x="pptx"><b>📊 PowerPoint</b><small>Opens in PowerPoint, Keynote or Google Slides. Each slide is one picture.</small></button><button data-x="pdf"><b>📄 PDF</b><small>One page for each slide, to print or share.</small></button><button data-x="video"><b>🎬 Video</b><small>Moving video with sound. Takes as long as the lesson.</small></button></div><p id="xmsg" role="status"></p>`);
 over.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const k=b.dataset.x;if(k==='video')return exportFilm(A);const msg=$('#xmsg'),all=over.querySelectorAll('[data-x]');all.forEach(x=>x.disabled=true);try{const pages=await slidePictures(A,(n,t)=>msg.textContent=`Preparing slide ${n} of ${t}…`),name=(A.title||'lesson').replace(/[^\p{L}\p{N} _-]+/gu,'').trim()||'lesson';const blob=k==='pdf'?makePDF(pages):makePPTX(pages);msg.textContent=await download(name+'.'+k,blob)===false?'The download was not saved.':'Done. Look in your Downloads folder.'}catch(x){console.error(x);msg.textContent='That did not work. Please try again.'}all.forEach(x=>x.disabled=false)})}

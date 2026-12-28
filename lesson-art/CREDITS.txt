@@ -1,0 +1,4 @@
+Pictures used in the letter lessons.
+Most: Fluent Emoji by Microsoft, MIT License, Copyright (c) Microsoft Corporation (enlarged). https://github.com/microsoft/fluentui-emoji
+iguana, leaf, jump, tap: OpenClipart, public domain.
+zip, quilt: drawn for QRead.
