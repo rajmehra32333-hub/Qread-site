@@ -199,10 +199,10 @@
         <div class="t5-list" data-r style="--d:.08s">
           <ul class="pr-list">
         <li><b>Qualified teachers only.</b> Every QRead teacher is certified in phonics, with more than five years of teaching.</li>
-        <li><b>We ask for very little.</b> Your child’s first name and age. Nothing else about them.</li>
+        <li><b>We ask for very little.</b> Your child’s first name, age and reading level. Notes are up to you.</li>
         <li><b>Private classrooms.</b> Each class has its own private link, and only invited children can join.</li>
         <li><b>Parents are always welcome.</b> Sit in on any class, any time.</li>
-        <li><b>Your number stays with us.</b> We use it only to arrange classes and never share or sell it.</li>
+        <li><b>Your number stays with us.</b> We use it for classes, and for updates only if you ask. We never sell it.</li>
         <li><b>The demo is really free.</b> We never ask for card details to book it.</li>
       </ul>
         </div>
@@ -617,7 +617,7 @@
       </div>
       <div class="assure">
         <div class="as" data-r><svg class="ico"><use href="#i-eye"/></svg><div><b>You see everything</b><p>Reports after every class and every week mean there are no surprises.</p></div></div>
-        <div class="as" data-r style="--d:.06s"><svg class="ico"><use href="#i-lock"/></svg><div><b>We ask for only what we need</b><p>To arrange a demo we need your contact details and your child’s first name and age. Nothing more.</p></div></div>
+        <div class="as" data-r style="--d:.06s"><svg class="ico"><use href="#i-lock"/></svg><div><b>We ask for only what we need</b><p>To arrange a demo we need your contact details and your child’s first name, age and reading level.</p></div></div>
         <div class="as" data-r><svg class="ico"><use href="#i-badge"/></svg><div><b>Experienced, certified teachers</b><p>Your child is taught by qualified phonics specialists, not beginners.</p></div></div>
         <div class="as" data-r style="--d:.06s"><svg class="ico"><use href="#i-heart"/></svg><div><b>Try before you decide</b><p>The demo is free, so you choose with real experience, not promises.</p></div></div>
       </div>
@@ -865,7 +865,7 @@
           <li><svg class="ico"><use href="#i-badge"/></svg><span>A certified teacher with 5+ years of experience runs the class.</span></li>
           <li><svg class="ico"><use href="#i-doc"/></svg><span>You see how your child got on, then decide in your own time.</span></li>
         </ul>
-        <div class="secure"><svg class="ico"><use href="#i-lock"/></svg><p><b>Your details stay with us.</b> We use them only to arrange your demo and get in touch about it. We ask for your child’s first name and age, nothing else about them.</p></div>
+        <div class="secure"><svg class="ico"><use href="#i-lock"/></svg><p><b>Your details stay with us.</b> We use them to arrange your demo, and send updates only if you ask. About your child we ask for first name, age and reading level; notes are optional.</p></div>
         <a class="wa-card" href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener"><span class="fab wa"><svg class="ico"><use href="#i-wa"/></svg></span><span><b>Prefer to chat first?</b><br>WhatsApp us on +91 92056 57151</span></a>
         <div>
           <details><summary>Is the demo really free? <svg class="ico"><use href="#i-plus"/></svg></summary><p>Yes. The demo is free, and booking it does not commit you to anything.</p></details>
@@ -910,7 +910,7 @@
                   <span class="err">Please pick a day and a time.</span>
                 </div>
                 <div class="fld full"><label for="tz">Times are shown in this time zone</label><input type="text" id="tz" name="tz" placeholder="e.g. Asia/Kolkata"></div>
-                <div class="fld full"><label for="notes">Anything we should know? <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Languages spoken at home, what your child enjoys, what worries you…"></textarea></div>
+                <div class="fld full"><label for="notes">Anything we should know? <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Languages at home, what your child enjoys. No health details, please."></textarea></div>
               </div>
             </fieldset>
             <fieldset>
@@ -922,11 +922,18 @@
                 <div class="fld"><label for="country">Country *</label><select id="country" name="country" autocomplete="country-name"><option value="">Choose your country</option></select><span class="err">Please choose your country.</span></div>
               </div>
             </fieldset>
-            <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent"><span>I am the child’s parent or guardian, and I am happy for QRead to contact me about this demo class.</span></label>
-            <span class="err" id="consentErr" style="margin-top:8px;display:none;font-size:.86rem;font-weight:600;color:#B3200F">Please tick this box so we can contact you.</span>
+            <p class="consent pnote">We collect your contact details, and your child’s first name, age and reading level, to arrange and run the demo. You can see, correct or delete them, or withdraw consent, by emailing hello@qread.in. Complaints can also go to the Data Protection Board of India after you have raised them with us.</p>
+            <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent"><span>I am the child’s parent or legal guardian, aged 18 or older. I have read the <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="#terms" target="_blank" rel="noopener">Terms</a>, and I consent to QRead using these details, including my child’s, for this demo.</span></label>
+            <span class="err" id="consentErr" style="margin-top:8px;display:none;font-size:.86rem;font-weight:600;color:#B3200F">Please tick this box so we can book the demo.</span>
+            <div class="consent updates" role="group" aria-labelledby="updT">
+              <b id="updT">Want QRead updates too? (optional)</b>
+              <label for="updEmail"><input type="checkbox" id="updEmail" name="updEmail"><span>Yes, by email</span></label>
+              <label for="updWa"><input type="checkbox" id="updWa" name="updWa"><span>Yes, on WhatsApp</span></label>
+              <small>Demo messages reach you either way. You can stop updates any time.</small>
+            </div>
             <div class="sendrow">
               <button class="btn" type="submit" id="sendBtn">Book my free demo <svg class="ico"><use href="#i-arrow"/></svg></button>
-              <span class="fine"><svg class="ico"><use href="#i-lock"/></svg> Used only to arrange your demo.</span>
+              <span class="fine"><svg class="ico"><use href="#i-lock"/></svg> Marketing only if you opt in.</span>
             </div>
             <div class="formmsg" id="formmsg" role="alert"></div>
           </form>
@@ -964,6 +971,62 @@
   </section>
 </div>
 
+<div class="view" id="v-privacy" data-view="privacy" hidden>
+  <section style="padding-top:clamp(24px,4vw,56px)">
+    <div class="wrap legaldoc">
+      <h1>Privacy Policy</h1>
+      <p class="upd">Version 1.0 · Last updated 28 December 2026</p>
+      <p class="lead">QRead teaches young children to read in live online classes. This page says what we collect about you and your child, why, and what you can do about it. It follows India’s Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025.</p>
+      <h2>1. What we collect</h2>
+      <ul><li><b>About you (parent or guardian):</b> name, email, WhatsApp or phone number, country, time zone.</li><li><b>About your child:</b> first name, age, reading level, the demo time you pick and any notes you choose to write.</li><li><b>If your child joins classes:</b> attendance, progress notes and class reports.</li><li><b>Messages:</b> what you send us on WhatsApp or email.</li><li><b>Website:</b> a count of visits by page. Our hosting and font providers also receive technical details such as your IP address. We use no advertising cookies.</li></ul><p>Please do not send us health or other sensitive details that we have not asked for.</p>
+      <h2>2. Why we use it</h2>
+      <ul><li>To book and run the free demo and classes, and to send the class link and reminders.</li><li>To teach at the right level and send you reports.</li><li>To answer your questions.</li><li>To send QRead news and offers by email or WhatsApp, <b>only if you tick that choice</b>.</li><li>To keep our service secure and meet legal duties.</li></ul>
+      <h2>3. Children’s data</h2>
+      <ul><li>Only a parent or legal guardian aged 18 or older may book or enrol a child.</li><li>We ask for your consent before we collect anything about your child.</li><li>We do not track or profile children, show them targeted advertising, or sell their data.</li><li>We do not use a child’s name or photo in publicity without separate permission from the parent.</li><li>We do not record a class without telling you and asking first.</li></ul>
+      <h2>4. Who else handles it</h2>
+      <p>We never sell your data. We share only what is needed with services that help us run QRead: Supabase (database, stored in India), GitHub (website hosting), Google Fonts, WhatsApp, Zoom or Google Meet (classes) and our email provider. Some of them process data outside India. Our teachers and team see only what they need. We may also disclose data when the law requires it.</p>
+      <h2>5. How we protect it</h2>
+      <p>The website uses an encrypted connection (HTTPS). Website visitors can send a booking but cannot read the bookings. Access to records is limited to authorised people signing in. If a data breach affects you, we will tell you without delay and report it to the Data Protection Board of India as the law requires.</p>
+      <h2>6. How long we keep it</h2>
+      <p>If you book a demo and do not enrol, we delete your details after one year. For enrolled children, we keep records while classes continue and for one year after. We keep them longer only if a law requires it. If you ask us to delete sooner, we will, except for what the law requires us to keep.</p>
+      <h2>7. Your choices and rights</h2>
+      <p>You can ask to see your data, correct or complete it, delete it, withdraw your consent, or name someone to act for you if you die or cannot act yourself. Email <a href="mailto:hello@qread.in">hello@qread.in</a> from the address you booked with, or message +91 92056 57151 from the number you booked with. To stop updates, reply STOP on WhatsApp or email us. Withdrawing consent is free and does not undo what was done before it. Without consent for class details, we cannot run classes for your child.</p>
+      <h2>8. Complaints and contact</h2>
+      <p>For privacy questions and complaints, contact the QRead privacy team at <a href="mailto:hello@qread.in">hello@qread.in</a> or +91 92056 57151. We will reply as soon as we can, and within 90 days at the latest. If you are not satisfied, you can then complain to the Data Protection Board of India.</p>
+      <h2>9. Changes</h2>
+      <p>If we change this policy, we will update the date above. If we want to use data for a new purpose, we will ask you first.</p>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="v-terms" data-view="terms" hidden>
+  <section style="padding-top:clamp(24px,4vw,56px)">
+    <div class="wrap legaldoc">
+      <h1>Terms and Conditions</h1>
+      <p class="upd">Version 1.0 · Last updated 28 December 2026</p>
+      <p class="lead">These terms apply when you use qread.in, book a demo or enrol your child in a QRead class. Please also read our <a href="#privacy">Privacy Policy</a>.</p>
+      <h2>1. Who can book</h2>
+      <p>You must be 18 or older and the child’s parent or legal guardian. The details you give must be correct.</p>
+      <h2>2. Free demo</h2>
+      <p>The demo class is free, needs no card and does not commit you to anything. Booking is a request; the slot is confirmed when we confirm it to you.</p>
+      <h2>3. Classes and fees</h2>
+      <p>Fees, schedule and the number of classes are shared with you before you pay. If QRead cancels a class, we will offer another time.</p>
+      <h2>4. Refunds</h2>
+      <p><b>Fees once paid are not refundable.</b> If something has gone wrong or your situation has changed, write to <a href="mailto:hello@qread.in">hello@qread.in</a>. We are happy to discuss it with you, though a discussion does not guarantee a refund.</p><p>Nothing here limits any right you have under Indian law, including consumer protection law.</p>
+      <h2>5. In class</h2>
+      <ul><li>Keep class links private and let only the enrolled child join.</li><li>A parent or guardian should be nearby, and may sit in.</li><li>Be respectful to teachers and other children.</li><li>Do not record, screenshot or share a class without our written permission.</li><li>We may remove anyone who makes a class unsafe or disrupts it.</li></ul>
+      <h2>6. Our materials</h2>
+      <p>Lessons, games, videos, the Ginger mascot, the logo and website content belong to QRead or are used with permission. Do not copy, resell or share them.</p>
+      <h2>7. Results and responsibility</h2>
+      <p>Children learn at different speeds, so we cannot promise a particular result. Classes depend on your internet and device. To the extent the law allows, our total liability is limited to the fees you paid for the classes concerned.</p>
+      <h2>8. Law and changes</h2>
+      <p>These terms follow the laws of India, and Indian courts have jurisdiction. Changes apply from the date shown above and do not change the terms for fees already paid.</p>
+      <h2>9. Contact</h2>
+      <p>Email <a href="mailto:hello@qread.in">hello@qread.in</a> or message +91 92056 57151.</p>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <footer>
@@ -994,6 +1057,8 @@
         <ul>
           <li><a href="#book-demo">Book a free phonics demo</a></li>
           <li><a href="https://wa.me/919205657151?text=Hi%20QRead%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener">WhatsApp: +91 92056 57151</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms and Conditions</a></li>
         </ul>
       </div>
     </div>

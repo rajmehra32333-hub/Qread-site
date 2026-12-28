@@ -229,3 +229,17 @@
 .done-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
 .done-fine{text-align:center;color:#6B7194;font-size:.88rem;margin-top:10px}
 @media (max-width:640px){.done-act .btn{width:100%;justify-content:center}}
+
+/* privacy, terms and consent */
+.legaldoc{max-width:760px}
+.legaldoc h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 6px}
+.legaldoc h2{font-size:1.25rem;margin:28px 0 8px}
+.legaldoc p,.legaldoc li{margin:0 0 10px;line-height:1.65}
+.legaldoc ul{padding-left:20px;list-style:disc}
+.legaldoc a,.consent a{color:var(--blue);text-decoration:underline}
+.legaldoc .upd{font-size:.9rem;opacity:.7}
+.consent.pnote{display:block;font-size:.86rem}
+.consent.updates{display:grid;gap:8px}
+.consent.updates label{display:flex;gap:12px;align-items:center}
+.wiz:not(.last) .pnote,.wiz:not(.last) .updates{display:none!important}
+.wiz #sendBtn{padding-inline:16px;white-space:nowrap}

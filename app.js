@@ -58,7 +58,7 @@
   });
 
   /* ---------- router ---------- */
-  var ROUTES = ['home', 'why-phonics', 'how-it-helps', 'why-qread', 'book-demo', 'find-your-level', 'sample-report', 'parent-dashboard', 'why-different', 'parent-login'];
+  var ROUTES = ['home', 'why-phonics', 'how-it-helps', 'why-qread', 'book-demo', 'find-your-level', 'sample-report', 'parent-dashboard', 'why-different', 'parent-login', 'privacy', 'terms'];
   var current = null;
   var ind = $('#ind'), linksEl = $('#links');
 
@@ -98,7 +98,7 @@
     placeInd(h);
     closeMenu();
     window.scrollTo({ top: 0, behavior: 'auto' });
-    var names = { home: 'QRead', 'why-phonics': 'Why phonics', 'how-it-helps': 'How it helps', 'why-qread': 'Why QRead', 'book-demo': 'Book a free phonics demo', 'find-your-level': 'Find your child’s level', 'sample-report': 'Sample reports', 'parent-dashboard': 'Parent dashboard', 'why-different': 'What makes QRead different', 'parent-login': 'Parent login' };
+    var names = { privacy: 'Privacy Policy', terms: 'Terms and Conditions', home: 'QRead', 'why-phonics': 'Why phonics', 'how-it-helps': 'How it helps', 'why-qread': 'Why QRead', 'book-demo': 'Book a free phonics demo', 'find-your-level': 'Find your child’s level', 'sample-report': 'Sample reports', 'parent-dashboard': 'Parent dashboard', 'why-different': 'What makes QRead different', 'parent-login': 'Parent login' };
     document.title = h === 'home' ? 'QRead | Online phonics classes for kids' : names[h] + ' | QRead';
     armReveals();
     syncFloat();
@@ -285,7 +285,7 @@
     try { shown = sessionStorage.getItem('qr_nudge') === '1'; } catch (e) { }
     function blocked() {
       var r = (location.hash || '#home').slice(1);
-      return r === 'book-demo' || document.documentElement.classList.contains('menu-open') ||
+      return r === 'book-demo' || r === 'privacy' || r === 'terms' || document.documentElement.classList.contains('menu-open') ||
         ($('#askp') && !$('#askp').hidden) || (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
     }
     function open() {
@@ -461,7 +461,8 @@
             parent_name: data.parentName, email: data.email, phone: data.phone, country: data.country,
             child_name: data.childName, child_age: data.childAge, level: data.level,
             demo_start: data.demoStartUTC, demo_local: data.demoLocal, demo_ist: data.demoIST,
-            time_zone: data.timeZone, notes: data.notes, parent_consent: true
+            time_zone: data.timeZone, notes: data.notes, parent_consent: true,
+            updates_email: data.updatesEmail, updates_whatsapp: data.updatesWhatsApp, policy_version: data.policyVersion
           })
         });
         if (!res.ok) throw new Error('save ' + res.status);
@@ -476,8 +477,11 @@
     await db.doc('demoRequests/' + id).set(data);
     return id;
   }
+  function consentLines(d) {
+    return 'Parent consent (policy ' + d.policyVersion + '): yes\nUpdates by email: ' + (d.updatesEmail ? 'yes' : 'no') + '\nUpdates on WhatsApp: ' + (d.updatesWhatsApp ? 'yes' : 'no');
+  }
   function waBooking(d) {
-    var t = 'Hi QRead, I would like to book a free phonics demo.\nChild: ' + d.childName + ', age ' + d.childAge + '\nLevel: ' + d.level + '\nDemo: ' + d.demoLocal + ' (' + d.timeZone + '), ' + d.demoIST + ' IST\nParent: ' + d.parentName + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nCountry: ' + d.country + (d.notes ? '\nNotes: ' + d.notes : '');
+    var t = 'Hi QRead, I would like to book a free phonics demo.\nChild: ' + d.childName + ', age ' + d.childAge + '\nLevel: ' + d.level + '\nDemo: ' + d.demoLocal + ' (' + d.timeZone + '), ' + d.demoIST + ' IST\nParent: ' + d.parentName + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nCountry: ' + d.country + (d.notes ? '\nNotes: ' + d.notes : '') + '\n' + consentLines(d);
     return 'https://wa.me/' + CFG.phone + '?text=' + encodeURIComponent(t);
   }
 
@@ -490,7 +494,7 @@
       parentName: val('parentName'), email: val('email'), phone: val('phone'), country: val('country'),
       childName: val('childName'), childAge: val('childAge'), level: checkedVal('level'),
       demoStartUTC: new Date(sel.t).toISOString(), demoLocal: slotLabel(sel.t, tzNow()), demoIST: slotLabel(sel.t, CFG.base), timeZone: tzNow(), notes: val('notes'),
-      parentConsent: true, status: 'new', createdAt: new Date().toISOString()
+      parentConsent: true, updatesEmail: $('#updEmail').checked, updatesWhatsApp: $('#updWa').checked, policyVersion: '1.0', status: 'new', createdAt: new Date().toISOString()
     };
     var btn = $('#sendBtn'); btn.disabled = true; btn.style.opacity = .7; btn.firstChild.textContent = 'Sending… ';
     try {
@@ -500,7 +504,7 @@
     } catch (err) {
       btn.disabled = false; btn.style.opacity = 1; btn.firstChild.textContent = 'Book my free demo ';
       var text = 'QRead demo request\nParent: ' + data.parentName + '\nEmail: ' + data.email + '\nPhone: ' + data.phone + '\nCountry: ' + data.country +
-        '\nChild: ' + data.childName + ', age ' + data.childAge + '\nLevel: ' + data.level + '\nDemo: ' + data.demoLocal + ' (' + data.timeZone + '); ' + data.demoIST + ' IST\nNotes: ' + data.notes;
+        '\nChild: ' + data.childName + ', age ' + data.childAge + '\nLevel: ' + data.level + '\nDemo: ' + data.demoLocal + ' (' + data.timeZone + '); ' + data.demoIST + ' IST\nNotes: ' + data.notes + '\n' + consentLines(data);
       msg.className = 'formmsg show';
       msg.innerHTML = 'We could not send this just now, and nothing has been lost. Send your details to us on WhatsApp instead, or try again in a moment.<a class="btn wa-send" target="_blank" rel="noopener" href="https://wa.me/' + CFG.phone + '?text=' + encodeURIComponent(text) + '">Send on WhatsApp</a><textarea readonly id="fallbackText" aria-label="Your details">' + esc(text) + '</textarea>';
       $('#fallbackText').addEventListener('focus', function () { this.select(); });
