@@ -1493,13 +1493,34 @@ let pickWord='';
 const P={star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.400 9.300l6-.7z',home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',video:'M3 6h12v12H3z M15 10l6-4v12l-6-4',game:'M6 8h12a4 4 0 014 4v2a3 3 0 01-5 2l-2-2H9l-2 2a3 3 0 01-5-2v-2a4 4 0 014-4z M8 10v4 M6 12h4 M16 12h.1',kid:'M12 12a4 4 0 100-8 4 4 0 000 8z M4 21c0-4 4-6 8-6s8 2 8 6',cal:'M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4',doc:'M6 3h9l4 4v14H6z M9 12h7 M9 16h7',inbox:'M4 13l3-9h10l3 9v7H4z M4 13h5l1 3h4l1-3h5',team:'M9 11a3 3 0 100-6 3 3 0 000 6z M3 20c0-3 3-5 6-5s6 2 6 5 M17 11a3 3 0 100-6 M17 15c3 0 4 2 4 5',out:'M10 4H4v16h6 M15 8l4 4-4 4 M19 12H9',plus:'M12 5v14 M5 12h14',play:'M7 4l13 8-13 8z',back:'M15 5l-7 7 7 7',undo:'M9 7L4 12l5 5 M4 12h11a5 5 0 015 5v2',text:'M5 6h14 M12 6v13',pic:'M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4',mic:'M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3z M5 11a7 7 0 0014 0 M12 18v3',ask:'M9 9a3 3 0 115 2c-1.5 1-2 1.5-2 3 M12 18v.1 M12 22a10 10 0 100-20 10 10 0 000 20z',slide:'M3 5h18v12H3z M12 17v4 M8 21h8',down:'M12 4v11 M7 11l5 5 5-5 M5 20h14',menu:'M4 7h16 M4 12h16 M4 17h16',trash:'M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13',copy:'M8 8h12v12H8z M4 16V4h12'};
 P.shape='M3 3h8v8H3zM17 11a5 5 0 1 0 .01 0zM7 14l5 7H2z';
 const ic=n=>`<svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
-const NAV=[['Home','home'],['Teaching'],['Courses','doc'],['Videos','video'],['Games','game'],['Library','mic',0,'Sounds & pictures'],['Schedule','cal'],['People'],['Students','kid'],['Parents','team',1],['Team','team',1,'Teachers'],['Applications','inbox',1],['Activity'],['Reports','doc'],['Feedback','ask'],['Tasks','slide'],['Recordings','play'],['Documents','copy'],['Business',null,1],['Leads','inbox',1],['Packages','pic',1],['Invoices','doc',1],['Payouts','down',1],['Messages','text',1]];
+const NAV=[['Home','home'],['Demo bookings','cal'],['Teaching'],['Courses','doc'],['Videos','video'],['Games','game'],['Library','mic',0,'Sounds & pictures'],['Schedule','cal'],['People'],['Students','kid'],['Parents','team',1],['Team','team',1,'Teachers'],['Applications','inbox',1],['Activity'],['Reports','doc'],['Feedback','ask'],['Tasks','slide'],['Recordings','play'],['Documents','copy'],['Business',null,1],['Leads','inbox',1],['Packages','pic',1],['Invoices','doc',1],['Payouts','down',1],['Messages','text',1]];
+/* demo bookings: admin only; database rules block everyone else */
+async function DemoBookings(m){
+  if(!CLOUD){m.innerHTML='<div class="card mute">Demo bookings show on qread.in only.</div>';return}
+  m.innerHTML='<p class="mute">Loading…</p>';
+  let rows,link;
+  try{
+    rows=await(await need(await api('/rest/v1/demo_requests?select=id,parent_name,email,phone,child_name,child_age,demo_start,zoom_link,email_status&order=created_at.desc&limit=100'))).json();
+    link=(await(await need(await api('/rest/v1/app_settings?select=zoom_link'))).json())[0]?.zoom_link||'';
+  }catch(e){if(page==='Demo bookings')m.innerHTML=`<div class="card">Could not load: ${esc(e.message)}</div>`;return}
+  if(page!=='Demo bookings')return;
+  const safe=u=>/^https:\/\/([a-z0-9-]+\.)*zoom\.us\//.test(u||'')?u:'';
+  const when=t=>t?new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' IST':'';
+  m.innerHTML=`<div class="card"><label>Your Zoom meeting link<input id="zl" type="url" placeholder="https://us05web.zoom.us/j/..." value="${esc(link)}"></label><div class="row" style="margin-top:8px"><button class="p" id="zs">Save link</button><span class="mute" id="zm" role="status">${link?'New bookings get this link by email.':'Add your link so parents can get it.'}</span></div></div>
+<div class="tw" style="margin-top:14px"><table><tr><th>Demo time</th><th>Child</th><th>Parent</th><th>Contact</th><th>Zoom</th><th>Email</th></tr>${rows.map(r=>{const z=safe(r.zoom_link)||safe(link);return `<tr><td>${esc(when(r.demo_start))}</td><td>${esc(r.child_name||'')} (${esc(r.child_age||'')})</td><td>${esc(r.parent_name||'')}</td><td>${esc(r.email||'')}<br>${esc(r.phone||'')}</td><td>${z?`<a href="${esc(z)}" target="_blank" rel="noopener">Start / join</a>`:'—'}</td><td>${esc(r.email_status||'')}<br><button class="s" data-send="${r.id}">${r.email_status==='sent'?'Send again':'Send email'}</button></td></tr>`}).join('')||'<tr><td colspan="6">No bookings yet.</td></tr>'}</table></div>`;
+  m.querySelector('#zs').onclick=async()=>{const v=m.querySelector('#zl').value.trim(),n=m.querySelector('#zm');
+    if(v&&!safe(v)){n.textContent='That is not a zoom.us link.';return}
+    try{await need(await api('/rest/v1/app_settings?id=is.true',{method:'PATCH',json:{zoom_link:v||null}}));DemoBookings(m)}catch(e){n.textContent='Not saved: '+e.message}};
+  m.querySelectorAll('[data-send]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Sending…';
+    try{const j=await(await need(await api('/functions/v1/demo-email',{method:'POST',json:{id:+b.dataset.send}}))).json();if(j.error)alert('Not sent: '+j.error)}catch(e){alert('Not sent: '+e.message)}
+    if(page==='Demo bookings')DemoBookings(m)});
+}
 function go(p,o={}){setSpot(false);page=p;open=o;close();document.body.classList.remove('nav');render();scrollTo(0,0)}
 function render(){if(!allowed(page))page='Home';if(open.l&&findL(open.l)&&!can('lessons','edit')){const x=findL(open.l),i=open.a||0;open={};setTimeout(()=>teach(x.l,i),0)}const edit=!!(open.l&&findL(open.l));document.body.classList.toggle('editing',edit);
 $('#side').innerHTML=`<div class="brand">${logo}<span>QRead</span></div>`+navHTML()+`<div style="margin-top:auto;border-top:1px solid var(--line);padding-top:10px"><div style="padding:0 10px 6px"><b>${esc(me.n)}</b><br><span class="mute">${admin()?'Admin':'Teacher'}${CLOUD?'':' · trial'}</span></div><button id="out">${ic('out')}Log out</button></div>`;
 $('#side').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));$('#out').onclick=async()=>{if(CLOUD&&!await cloudLogout())return;me=null;close();document.body.classList.remove('nav','editing');$('#app').style.display='none';$('#login').style.display='grid'};
 $('#title').textContent=page==='Team'?'Teachers':page;$('#q').hidden=!(page==='Videos'||page==='Games');
-const m=$('#main');if(edit)return Editor(m);const pages={Library,Home,Courses,Videos,Games,Students,Schedule,Reports,Leads,Team};pages[page]?pages[page](m):section(m,page);viewOnly(m)}
+const m=$('#main');if(edit)return Editor(m);const pages={'Demo bookings':DemoBookings,Library,Home,Courses,Videos,Games,Students,Schedule,Reports,Leads,Team};pages[page]?pages[page](m):section(m,page);viewOnly(m)}
 $('#q').oninput=e=>{query=e.target.value.toLowerCase();render()};$('#burger').innerHTML=ic('menu');$('#burger').onclick=()=>document.body.classList.toggle('nav');$('#shade').onclick=()=>document.body.classList.remove('nav');
 const works=film=>lessons().flatMap(({c,l})=>l.acts.map((act,i)=>({c,l,act,i}))).filter(w=>(w.act.type==='film'||w.act.type==='video')===film);
 const tile=({c,l,act,i})=>`<button class="work-card" data-open="${l.id}" data-a="${i}"><canvas width="960" height="540" data-w="${l.id}:${i}"></canvas><span><b>${esc(act.title)}</b><span class="mute">${esc(l.name)} · ${lv(c.level)[2]}</span></span></button>`;
