@@ -306,8 +306,11 @@ async function cloudLoad(){
   const mineP=profiles.find(p=>p.id===session.user.id);
   if(!mineP||!mineP.active){session=null;throw new Error('This login has no access. Ask the admin.')}
   const rows=[];for(let from=0;;from+=1000){const part=await(await need(await api('/rest/v1/teacher_records?select=kind,rid,data,ver&order=created_at,rid&limit=1000&offset='+from))).json();rows.push(...part);if(part.length<1000)break}
-  const d=blankData();snap=new Map;
-  for(const x of rows){d[x.kind]?.push(x.data);snap.set(x.kind+'|'+x.rid,{kind:x.kind,rid:x.rid,json:JSON.stringify(x.data),ver:x.ver})}
+  await fullPics(rows);
+  const d=blankData();snap=new Map;let old_=false;
+  for(const x of rows){const json=JSON.stringify(x.data);d[x.kind]?.push(fullRow(json));snap.set(x.kind+'|'+x.rid,{kind:x.kind,rid:x.rid,json,ver:x.ver});if(KINDS[x.kind]==='lessons'&&json.search(INLINE)>=0)old_=true}
+  /* records saved the old way are tidied once, quietly */
+  if(old_)setTimeout(()=>{if(session&&me&&mayWrite('cur'))cloudPush()},2500);
   d.teachers=profiles.filter(p=>!p.is_admin).map(person);
   d.cur.sort((a,b)=>String(a.level).localeCompare(b.level)||a.name.localeCompare(b.name));
   D=d;loadedAt=Date.now();dirty=false;saveError='';
@@ -328,10 +331,10 @@ async function flush(){
           if(me.role!=='admin'&&OWNED.includes(kind)&&kind!=='progress'&&!row.t)row.t=me.login;
           const key=kind+'|'+row.id;seen.add(key);
           if(!mayWrite(kind))continue;
-          const json=JSON.stringify(row),old=snap.get(key);if(old&&old.json===json)continue;
+          const full=JSON.stringify(row),json=KINDS[kind]==='lessons'?await slim(full):full,old=snap.get(key);if(old&&old.json===json)continue;
           const owner=kind==='progress'?(D.students.find(s=>s.n===row.s)?.t||me.login):row.t||null;
           if(!old){await need(await api('/rest/v1/teacher_records',{method:'POST',headers:{Prefer:'return=minimal'},json:{kind,rid:row.id,data:JSON.parse(json),owner}}));snap.set(key,{kind,rid:row.id,json,ver:1})}
-          else{const got=await(await need(await api(`/rest/v1/teacher_records?kind=eq.${kind}&rid=eq.${encodeURIComponent(row.id)}&ver=eq.${old.ver}`,{method:'PATCH',headers:{Prefer:'return=representation'},json:{data:JSON.parse(json),owner}}))).json();
+          else{const got=await(await need(await api(`/rest/v1/teacher_records?kind=eq.${kind}&rid=eq.${encodeURIComponent(row.id)}&ver=eq.${old.ver}&select=ver`,{method:'PATCH',headers:{Prefer:'return=representation'},json:{data:JSON.parse(json),owner}}))).json();
             if(got.length)snap.set(key,{kind,rid:row.id,json,ver:got[0].ver});else clashed=true}
         }
       }
@@ -342,7 +345,28 @@ async function flush(){
   await running;running=null;
   if(saveError){syncState('Not saved. Tap to retry',true);toast('Not saved to the cloud. Check the internet and tap the red button.')}else if(!timer)syncState('Saved ✓')}
 async function cloudRefresh(say){if(!session||dirty||running||open.l||over.style.display==='grid')return;try{me=await cloudLoad();render();syncState('Saved ✓');if(say)toast('Up to date.')}catch(e){if(say)toast(e.message)}}
-/* pictures, voice and clips */
+/* pictures inside lessons: each one is stored once as a file named after its content; the saved record only holds "media:<type>;pic-<hash>".
+   In the app they are always full pictures again, so nothing else has to know. */
+const picRef=new Map,picUrl=new Map,INLINE=/"(data:(?:image|audio|video)\/[\w.+-]+;base64,[A-Za-z0-9+\/=]{2000,})"/g,REF=/"(media:([\w.+-]+\/[\w.+-]+);(pic-[0-9a-f]{40}))"/g;
+async function storePic(url){
+  const cut=url.indexOf(','),type=url.slice(5,url.indexOf(';')),bin=atob(url.slice(cut+1)),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,40),key='pic-'+hash;
+  const r=await api('/storage/v1/object/teacher-media/'+key,{method:'POST',headers:{'Content-Type':type},body:new Blob([bytes],{type})});
+  /* the short reference is used only once the file is certainly stored */
+  if(!r.ok&&r.status!==409){const j=await r.json().catch(()=>({}));if(!/exists|duplicate/i.test((j.message||'')+(j.error||'')))throw new Error(j.message||'Picture upload failed')}
+  const ref=`media:${type};${key}`;picRef.set(url,ref);picUrl.set(ref,url);return ref}
+async function slim(json){
+  const urls=[...new Set([...json.matchAll(INLINE)].map(m=>m[1]))].filter(u=>!picRef.has(u));
+  for(let i=0;i<urls.length;i+=4)await Promise.all(urls.slice(i,i+4).map(storePic));
+  return json.replace(INLINE,(m,u)=>'"'+picRef.get(u)+'"')}
+async function loadPic(ref,key,type){
+  for(let n=0;n<3;n++){try{const r=await api('/storage/v1/object/authenticated/teacher-media/'+key);if(r.ok){const b=new Uint8Array(await r.arrayBuffer());let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));const url=`data:${type};base64,`+btoa(s);picUrl.set(ref,url);picRef.set(url,ref);return}if(r.status<500&&r.status!==429)return}catch(e){}await new Promise(f=>setTimeout(f,400*(n+1)))}}
+async function fullPics(rows){
+  const want=new Map;for(const x of rows)for(const m of JSON.stringify(x.data).matchAll(REF))if(!picUrl.has(m[1]))want.set(m[1],m);
+  const list=[...want.values()];let i=0;await Promise.all(Array.from({length:8},async()=>{while(i<list.length){const m=list[i++];await loadPic(m[1],m[3],m[2])}}));
+  const lost=list.filter(m=>!picUrl.has(m[1])).length;if(lost)setTimeout(()=>toast(lost+(lost===1?' picture':' pictures')+' could not load. Nothing is lost; refresh the page.'),800)}
+const fullRow=json=>JSON.parse(json.replace(REF,(m,ref)=>picUrl.has(ref)?'"'+picUrl.get(ref)+'"':m));
+/* voice and clips */
 const unsent=new Map;
 async function sendMedia(){for(const[k,blob]of[...unsent]){const r=await api('/storage/v1/object/teacher-media/'+k,{method:'POST',headers:{'Content-Type':blob.type||'application/octet-stream'},body:blob});if(r.ok||r.status===409){unsent.delete(k);continue}const j=await r.json().catch(()=>({}));if(/exists|duplicate/i.test(j.message||j.error||'')){unsent.delete(k);continue}if(r.status===413||/too large|exceeded/i.test(j.message||'')){unsent.delete(k);toast('That file is too large to save online. Use a shorter clip.');continue}throw new Error(j.message||'File upload failed')}}
 async function fetchMedia(k){if(!session)return null;const r=await api('/storage/v1/object/authenticated/teacher-media/'+k);return r.ok?r.blob():null}
